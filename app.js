@@ -53,7 +53,15 @@
       if (active && animate && !reduced.matches && !state.paused) {
         // Reflow restarts only this content transition, never an infinite loop.
         void panel.offsetWidth;
+        panel.classList.remove('is-settled');
         panel.classList.add('switching');
+        // The settled state is applied on a timer as well as by the transition
+        // ending, so the content is visible even if the transition never runs.
+        clearTimeout(panel._settleTimer);
+        panel._settleTimer = setTimeout(() => {
+          panel.classList.remove('switching');
+          panel.classList.add('is-settled');
+        }, 900);
       }
     });
     if (fluid) fluid.setTheme(name);
@@ -74,6 +82,118 @@
       if (next !== null) { e.preventDefault(); selectProduct(tabs[next].dataset.product, true); }
     });
   });
+
+
+  // ── LIVE PREVIEWS ────────────────────────────────────────────────────
+  // A component library earns trust by letting you operate the thing. Each
+  // product panel gets a real switcher: agent states, tier limits, learning
+  // steps. The numbers come from each product's own site, not from us.
+  const JOULE_PLANS = {
+    lite: { 'kimi-pro': '27', 'kimi-pro-cap': '$2', glm: '46', 'glm-cap': '$2', ds: '482', 'ds-cap': '$8', 'kimi-k2': '58', 'kimi-k2-cap': '$4' },
+    plus: { 'kimi-pro': '181', 'kimi-pro-cap': '$12', glm: '307', 'glm-cap': '$12', ds: '3,217', 'ds-cap': '$50', 'kimi-k2': '392', 'kimi-k2-cap': '$25' },
+    pro:  { 'kimi-pro': '543', 'kimi-pro-cap': '$37', glm: '921', 'glm-cap': '$37', ds: '9,652', 'ds-cap': '$150', 'kimi-k2': '1,178', 'kimi-k2-cap': '$75' }
+  };
+  const CLERK_STATES = ['idle', 'think', 'act', 'done'];
+
+  $$('.preview').forEach(preview => {
+    const kind = preview.dataset.preview;
+    const tabs = $$('.pv-tab', preview);
+    const lines = $$('.pv-line', preview);
+    const cells = $$('[data-cell]', preview);
+    const steps = $$('.pv-math', preview);
+    const dots = $$('.pv-dot', preview);
+
+    const apply = key => {
+      if (kind === 'joule') {
+        const plan = JOULE_PLANS[key];
+        cells.forEach(cell => {
+          const value = plan[cell.dataset.cell];
+          if (value === undefined) return;
+          const previous = cell.textContent;
+          cell.textContent = value;
+          if (previous !== value && !reduced.matches && !state.paused) {
+            cell.animate(
+              [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }],
+              { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' }
+            );
+          }
+        });
+      }
+      if (kind === 'clerkbox') {
+        const active = CLERK_STATES.indexOf(key);
+        lines.forEach((line, i) => {
+          const on = i <= active;
+          line.classList.toggle('is-on', on);
+          line.classList.toggle('is-current', i === active);
+        });
+        dots.forEach(dot => dot.classList.toggle('is-current', dot.dataset.state === key));
+      }
+      if (kind === 'learn') {
+        steps.forEach(step => { step.hidden = step.dataset.step !== key; });
+      }
+      tabs.forEach(tab => {
+      const on = (kind === 'joule' && tab.dataset.plan === key)
+        || (kind === 'clerkbox' && tab.dataset.state === key)
+        || (kind === 'learn' && tab.dataset.step === key);
+      // The class is the semantic marker; the inline values are the painted
+      // state. Setting both means the highlight never depends on a single
+      // style recalculation, which keeps it correct in every engine.
+      tab.classList.toggle('is-on', on);
+      tab.setAttribute('aria-selected', String(on));
+      if (on) tab.setAttribute('aria-current', 'true');
+      else tab.removeAttribute('aria-current');
+      tab.style.background = on ? '#f1f0ed' : 'rgba(255,255,255,.03)';
+      tab.style.color = on ? '#080808' : '#9c9b96';
+      tab.style.borderColor = on ? '#f1f0ed' : '';
+    });
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => {
+        const key = kind === 'joule' ? tab.dataset.plan : kind === 'clerkbox' ? tab.dataset.state : tab.dataset.step;
+        apply(key);
+      });
+      tab.addEventListener('keydown', e => {
+        let next = null;
+        if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+        if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+        if (next !== null) { e.preventDefault(); tabs[next].focus(); tabs[next].click(); }
+      });
+    });
+
+    const initial = kind === 'joule' ? 'lite' : kind === 'clerkbox' ? 'idle' : '1';
+    apply(initial);
+    preview.dataset.ready = 'true';
+  });
+
+  // ── VIEWPORT PLAYBACK ────────────────────────────────────────────────
+  // Learned from a component library that reveals content based on which
+  // edge it entered from. Reading direction decides the arrival, so the
+  // same block behaves differently when you scroll back up through it.
+  const revealables = $$('[data-reveal]');
+  if (!reduced.matches && 'IntersectionObserver' in window) {
+    // Only hide what is demonstrably still below the fold. Anything already
+    // on screen, or any failure, leaves the page fully readable.
+    const arm = el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top > innerHeight * 0.92 && rect.bottom > 0) el.classList.add('is-armed');
+    };
+    revealables.forEach(arm);
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const fromBottom = entry.boundingClientRect.top > entry.rootBounds.top;
+        el.dataset.from = fromBottom ? 'up' : 'down';
+        el.classList.add('is-arrived');
+        observer.unobserve(el);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealables.forEach(el => observer.observe(el));
+    addEventListener('resize', () => revealables.forEach(el => { if (!el.classList.contains('is-arrived')) arm(el); }), { passive: true });
+  } else {
+    revealables.forEach(el => el.classList.add('is-arrived'));
+  }
 
   const copyButton = $('.copy-email');
   const toast = $('.toast');
@@ -159,7 +279,25 @@
     }
   };
   const requestRender = () => { if (!raf && active) raf = requestAnimationFrame(renderHero); };
-  addEventListener('scroll', requestRender, { passive: true });
+  // The header retreats once the hero has scrolled away and returns the
+  // moment the user scrolls up, so it never covers a section heading.
+  let lastScroll = scrollY;
+  let headHidden = false;
+  const updateHead = () => {
+    const y = scrollY;
+    const delta = y - lastScroll;
+    if (Math.abs(delta) > 6) {
+      const down = delta > 0;
+      const past = y > innerHeight * 0.75;
+      const nextHidden = down ? past : false;
+      if (nextHidden !== headHidden) {
+        headHidden = nextHidden;
+        document.body.classList.toggle('head-hidden', headHidden);
+      }
+      lastScroll = y;
+    }
+  };
+  addEventListener('scroll', () => { updateHead(); requestRender(); }, { passive: true });
   addEventListener('resize', requestRender, { passive: true });
   hero.addEventListener('pointermove', e => {
     if (reduced.matches || state.paused || !matchMedia('(pointer:fine)').matches) return;

@@ -20,7 +20,7 @@
   <link rel="icon" href="favicon.svg?v=20261025" type="image/svg+xml">
   <link rel="icon" href="favicon-32x32.png?v=20261025" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261025">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=20261025f">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"XMZF vAI","url":"https://xmzf.space/","email":"hi@xmzf.space","sameAs":["https://github.com/XMZF-vAI","https://github.com/xmzf"]}</script>
 </head>
 <body>
@@ -60,7 +60,7 @@
 
     <section class="product-index" id="products" aria-labelledby="products-title">
       <div class="section-kicker"><span>01</span><span>PRODUCTS</span></div>
-      <div class="index-heading">
+      <div class="index-heading" data-reveal>
         <h2 id="products-title">三个产品。<br><span>各做一件事。</span></h2>
         <p>工作台、模型订阅、学习助手。<br>选择下面的标志，直接查看。</p>
       </div>
@@ -79,11 +79,25 @@
       <div class="product-panels">
         <article class="product-panel active" id="panel-clerkbox" role="tabpanel" aria-labelledby="tab-clerkbox" data-theme="clerkbox">
           <div class="product-art art-clerkbox" aria-hidden="true"><div class="art-orbit"></div><img src="assets/clerkbox.png" alt=""></div>
-          <div class="product-copy">
+          <div class="product-copy" data-reveal>
             <p class="product-label">01 / DESKTOP AGENT</p>
             <h3>ClerkBox</h3>
             <p class="product-tagline">你的 AI 同事，<br>运行在自己的电脑上。</p>
             <p class="product-desc">开源、本地优先的 AI 桌面工作台。把多模型对话、工具执行、子 Agent 与技能放进同一个窗口。</p>
+            <div class="preview" data-preview="clerkbox">
+              <div class="preview-tabs" role="tablist" aria-label="ClerkBox 代理状态">
+                <button type="button" class="pv-tab" role="tab" aria-selected="true" data-state="idle">待命</button>
+                <button type="button" class="pv-tab" role="tab" aria-selected="false" data-state="think">推理</button>
+                <button type="button" class="pv-tab" role="tab" aria-selected="false" data-state="act">执行</button>
+                <button type="button" class="pv-tab" role="tab" aria-selected="false" data-state="done">完成</button>
+              </div>
+              <div class="preview-body">
+                <p class="pv-line"><span class="pv-dot" data-state="idle"></span><b>待命</b>会话与记忆已就绪，全部留在本地。</p>
+                <p class="pv-line"><span class="pv-dot" data-state="think"></span><b>推理</b>ReAct 工具循环，每轮最多 100 步。</p>
+                <p class="pv-line"><span class="pv-dot" data-state="act"></span><b>执行</b>危险命令等待确认，写文件自动备份。</p>
+                <p class="pv-line"><span class="pv-dot" data-state="done"></span><b>完成</b>可撤回与回滚，任务不随窗口关闭而中断。</p>
+              </div>
+            </div>
             <ul class="fact-list"><li>Apache-2.0 开源，会话与记忆保存在本地</li><li>支持工具循环、技能市场与目标模式</li><li>提供 Windows、macOS、Linux 安装包</li></ul>
             <div class="product-actions"><a class="primary-link" href="https://clerkbox.xmzf.space/#download">下载 ClerkBox <span>↗</span></a><a class="text-link" href="https://clerkbox.xmzf.space/">访问产品站</a></div>
           </div>
@@ -91,12 +105,31 @@
 
         <article class="product-panel" id="panel-joule" role="tabpanel" aria-labelledby="tab-joule" data-theme="joule" hidden>
           <div class="product-art art-joule" aria-hidden="true"><img src="assets/joule.png" alt=""></div>
-          <div class="product-copy">
+          <div class="product-copy" data-reveal>
             <p class="product-label">02 / AI CODING SUBSCRIPTION</p>
             <h3>Joule <small>Token Plan</small></h3>
             <p class="product-tagline">一份订阅，<br>接入多款模型。</p>
             <p class="product-desc">AI 编程订阅。订阅额度按官方 API 牌价计，可在模型间通用，并兼容 OpenAI 与 Anthropic 协议。</p>
-            <div class="price-row" aria-label="Joule 三档月付价格"><span><b>$1</b>Lite / 月</span><span><b>$5</b>Plus / 月</span><span><b>$13</b>Pro / 月</span></div>
+            <div class="preview" data-preview="joule">
+              <div class="preview-tabs" role="tablist" aria-label="Joule 订阅档位">
+                <button type="button" class="pv-tab" role="tab" aria-selected="true" data-plan="lite">Lite · $1</button>
+                <button type="button" class="pv-tab" role="tab" aria-selected="false" data-plan="plus">Plus · $5</button>
+                <button type="button" class="pv-tab" role="tab" aria-selected="false" data-plan="pro">Pro · $13</button>
+              </div>
+              <div class="preview-body">
+                <table class="plan-table">
+                  <caption>每 5 小时预估请求次数，按模型计</caption>
+                  <thead><tr><th scope="col">模型</th><th scope="col">预估请求 / 5h</th><th scope="col">月度上限</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Kimi K3.1 Pro</th><td data-cell="kimi-pro">27</td><td data-cell="kimi-pro-cap">$2</td></tr>
+                    <tr><th scope="row">GLM-5.3</th><td data-cell="glm">46</td><td data-cell="glm-cap">$2</td></tr>
+                    <tr><th scope="row">DeepSeek V4.1 Flash</th><td data-cell="ds">482</td><td data-cell="ds-cap">$8</td></tr>
+                    <tr><th scope="row">Kimi K2.6</th><td data-cell="kimi-k2">58</td><td data-cell="kimi-k2-cap">$4</td></tr>
+                  </tbody>
+                </table>
+                <p class="pv-foot">限时免费模型：MiniMax M3 Free、MiniMax M3.1 Flash，按日 token 限额独立执行。</p>
+              </div>
+            </div>
             <ul class="fact-list"><li>5 小时滚动窗口，重置时间可见</li><li>提供模型广场、控制台与接入文档</li><li>热土账号登录，无隐式自动扣款</li></ul>
             <div class="product-actions"><a class="primary-link joule-button" href="https://joule.xmzf.space/#pricing">查看订阅 <span>↗</span></a><a class="text-link" href="https://joule.xmzf.space/docs">接入文档</a></div>
           </div>
@@ -104,12 +137,24 @@
 
         <article class="product-panel" id="panel-learn" role="tabpanel" aria-labelledby="tab-learn" data-theme="learn" hidden>
           <div class="product-art art-learn" aria-hidden="true"><div class="learn-path"><i></i><i></i><i></i></div><img src="assets/learn-mark.png" alt=""></div>
-          <div class="product-copy">
+          <div class="product-copy" data-reveal>
             <p class="product-label">03 / AI LEARNING</p>
             <h3>vAI Learn</h3>
             <p class="product-tagline">拍一道题，<br>学会一道题。</p>
             <p class="product-desc">上传题目照片或直接输入问题。AI 分步讲解、画图演示、语音陪读，还会主动提问。</p>
-            <ol class="learn-steps"><li><span>01</span>拍题或输入</li><li><span>02</span>分步解析</li><li><span>03</span>追问与复习</li></ol>
+            <div class="preview" data-preview="learn">
+              <div class="preview-tabs" role="tablist" aria-label="vAI Learn 三步流程">
+                <button type="button" class="pv-tab" role="tab" aria-selected="true" data-step="1">01 拍题</button>
+                <button type="button" class="pv-tab" role="tab" aria-selected="false" data-step="2">02 解析</button>
+                <button type="button" class="pv-tab" role="tab" aria-selected="false" data-step="3">03 追问</button>
+              </div>
+              <div class="preview-body preview-math">
+                <p class="pv-math" data-step="1">上传题目照片，或直接输入问题。</p>
+                <p class="pv-math" data-step="2" hidden>识别直角三角形，已知 a = 3、b = 4：a² + b² = c²，c = 5。</p>
+                <p class="pv-math" data-step="3" hidden>标边、找直角、验算 c = 5。AI 会主动提问检验理解。</p>
+                <div class="pv-geometry" aria-hidden="true"><span class="g-a">a</span><span class="g-b">b</span><span class="g-c">c</span><i></i></div>
+              </div>
+            </div>
             <ul class="fact-list"><li>支持数学、物理、化学等学科</li><li>图形可视化与语音提问</li><li>学习记录云端保存，跨设备同步</li></ul>
             <div class="product-actions"><a class="primary-link learn-button" href="https://learn.xmzf.space/api/login">开始使用 <span>↗</span></a><a class="text-link" href="https://learn.xmzf.space/#features">了解功能</a></div>
           </div>
@@ -120,8 +165,8 @@
 
     <section class="studio" id="studio" aria-labelledby="studio-title">
       <div class="section-kicker"><span>02</span><span>STUDIO</span></div>
-      <div class="studio-heading"><h2 id="studio-title">产品之外，<br>也做委托项目。</h2><p>网站、品牌、交互。<br>从结构到上线，设计稿就是代码。</p></div>
-      <div class="service-list">
+      <div class="studio-heading" data-reveal><h2 id="studio-title">产品之外，<br>也做委托项目。</h2><p>网站、品牌、交互。<br>从结构到上线，设计稿就是代码。</p></div>
+      <div class="service-list" data-reveal>
         <a href="mailto:hi@xmzf.space?subject=%E7%BD%91%E7%AB%99%E9%A1%B9%E7%9B%AE"><span class="service-num">01</span><strong>网站</strong><span class="service-desc">信息架构、设计、开发与部署</span><span class="service-arrow">↗</span></a>
         <a href="mailto:hi@xmzf.space?subject=%E5%93%81%E7%89%8C%E9%A1%B9%E7%9B%AE"><span class="service-num">02</span><strong>品牌</strong><span class="service-desc">字标、配色、基础识别与延展</span><span class="service-arrow">↗</span></a>
         <a href="mailto:hi@xmzf.space?subject=%E4%BA%A4%E4%BA%92%E9%A1%B9%E7%9B%AE"><span class="service-num">03</span><strong>交互</strong><span class="service-desc">产品界面、动效与叙事体验</span><span class="service-arrow">↗</span></a>
@@ -133,20 +178,20 @@
       <div class="about-orbit" aria-hidden="true"><span>XMZF</span><i></i><span>vAI</span></div>
       <div class="section-kicker"><span>03</span><span>ABOUT</span></div>
       <h2 id="about-title">XMZF Studio<br><span>与 vAI，合并为一个主站。</span></h2>
-      <div class="about-copy"><p>XMZF vAI 是统一后的名称。自有 AI 产品、实验与创意服务，在这里使用同一个入口。</p><p>我们关注模型如何进入真实工作，也继续做网站、品牌和交互。代码、文档与产品更新会留在各自的产品站。</p></div>
+      <div class="about-copy" data-reveal><p>XMZF vAI 是统一后的名称。自有 AI 产品、实验与创意服务，在这里使用同一个入口。</p><p>我们关注模型如何进入真实工作，也继续做网站、品牌和交互。代码、文档与产品更新会留在各自的产品站。</p></div>
       <div class="about-links"><a href="https://github.com/XMZF-vAI">XMZF-vAI 组织 <span>↗</span></a><a href="https://github.com/xmzf">XMZF 的 GitHub <span>↗</span></a></div>
     </section>
 
     <section class="fluxion-main" id="fluxion" aria-labelledby="fluxion-title">
       <div class="section-kicker"><span>04</span><span>FLUXION / ALLIANCE</span></div>
-      <div class="flux-main-head">
+      <div class="flux-main-head" data-reveal>
         <div class="flux-main-brand"><img src="assets/fluxion.png" alt="Fluxion 标志"><span>由 XMZF vAI 发起</span></div>
         <h2 id="fluxion-title">Fluxion</h2>
         <p class="flux-main-en">Evolve Together</p>
         <p class="flux-main-lede">7 间独立工作室，一个技术共同体。<br>各自独立，彼此连接；共同治理，共享资源。</p>
       </div>
-      <div class="flux-main-principles" aria-label="联盟原则"><span>民主治理</span><span>技术为本</span><span>资源共享</span><span>权力制衡</span></div>
-      <div class="flux-main-body">
+      <div class="flux-main-principles" data-reveal" aria-label="联盟原则"><span>民主治理</span><span>技术为本</span><span>资源共享</span><span>权力制衡</span></div>
+      <div class="flux-main-body" data-reveal>
         <div class="flux-members">
           <div class="flux-subhead"><h3>成员网络</h3><span>07 STUDIOS</span></div>
           <a href="/"><span>01</span><strong>XMZF vAI</strong><small>AI 产品 · 创意服务</small><i>↗</i></a>
@@ -181,8 +226,8 @@
     </section>
   </main>
   <div class="toast" role="status" aria-live="polite"></div>
-  <script src="fluid.js?v=3" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <script src="fluid.js?v=20261025b" defer></script>
+  <script src="app.js?v=20261025e" defer></script>
   <noscript><style>.product-tabs,.motion-toggle,.copy-email{display:none}.product-panel[hidden]{display:grid;margin-top:24px}.hero{height:100svh}</style></noscript>
 </body>
 </html>
