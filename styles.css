@@ -40,9 +40,13 @@ body.motion-paused *,body.motion-paused *:before,body.motion-paused *:after{anim
    a picture of one. Each panel exposes its own controls and real values. */
 .preview{margin:0 0 28px;max-width:520px}
 .preview-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-.pv-tab{position:relative;padding:11px 16px;min-height:40px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:30px;background:rgba(255,255,255,.03);font-size:11px;color:#9c9b96;transition:color .25s,border-color .25s,background .25s}
+/* The active state is owned by the browser's radio state machine, so it can
+   never drift from the DOM the way a scripted class toggle can. */
+.pv-radio{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.pv-tab{position:relative;padding:11px 16px;min-height:40px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:30px;background:rgba(255,255,255,.03);font-size:11px;color:#9c9b96;cursor:pointer;transition:color .25s,border-color .25s,background .25s}
 .pv-tab:hover{color:#fff;border-color:rgba(255,255,255,.3)}
-.pv-tab.is-on{background:#f1f0ed;color:#080808;border-color:#f1f0ed}
+.pv-radio:checked+.pv-tab{background:#f1f0ed;color:#080808;border-color:#f1f0ed}
+.pv-radio:focus-visible+.pv-tab{outline:2px solid #fff;outline-offset:3px}
 .preview-body{position:relative;border:1px solid var(--line);border-radius:14px;padding:20px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012) 42%,rgba(255,255,255,.03));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);min-height:132px}
 .preview-body:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.07),transparent 38%,transparent 66%,rgba(255,255,255,.035));mix-blend-mode:screen}
 .pv-line{display:flex;align-items:baseline;gap:10px;font-size:12px;color:#6f6e6a;padding:7px 0;opacity:.5;transition:opacity .35s,color .35s}

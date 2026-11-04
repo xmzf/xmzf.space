@@ -98,6 +98,7 @@
   $$('.preview').forEach(preview => {
     const kind = preview.dataset.preview;
     const tabs = $$('.pv-tab', preview);
+    const radios = $$('.pv-radio', preview);
     const lines = $$('.pv-line', preview);
     const cells = $$('[data-cell]', preview);
     const steps = $$('.pv-math', preview);
@@ -132,9 +133,8 @@
         steps.forEach(step => { step.hidden = step.dataset.step !== key; });
       }
       tabs.forEach(tab => {
-      const on = (kind === 'joule' && tab.dataset.plan === key)
-        || (kind === 'clerkbox' && tab.dataset.state === key)
-        || (kind === 'learn' && tab.dataset.step === key);
+      const radio = radios.find(r => r.id === tab.getAttribute('for'));
+      const on = radio ? radio.checked : false;
       // The class is the semantic marker; the inline values are the painted
       // state. Setting both means the highlight never depends on a single
       // style recalculation, which keeps it correct in every engine.
@@ -142,24 +142,37 @@
       tab.setAttribute('aria-selected', String(on));
       if (on) tab.setAttribute('aria-current', 'true');
       else tab.removeAttribute('aria-current');
-      tab.style.background = on ? '#f1f0ed' : 'rgba(255,255,255,.03)';
-      tab.style.color = on ? '#080808' : '#9c9b96';
-      tab.style.borderColor = on ? '#f1f0ed' : '';
     });
     };
 
-    tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => {
-        const key = kind === 'joule' ? tab.dataset.plan : kind === 'clerkbox' ? tab.dataset.state : tab.dataset.step;
-        apply(key);
+    // Radio inputs drive the state; the labels are the visible controls.
+    const keyOf = el => kind === 'joule' ? el.dataset.plan : kind === 'clerkbox' ? el.dataset.state : el.dataset.step;
+    radios.forEach((radio, i) => {
+      radio.addEventListener('change', () => {
+        if (radio.checked) apply(keyOf(radio));
       });
-      tab.addEventListener('keydown', e => {
+      radio.addEventListener('keydown', e => {
         let next = null;
-        if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
-        if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
-        if (next !== null) { e.preventDefault(); tabs[next].focus(); tabs[next].click(); }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % radios.length;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + radios.length) % radios.length;
+        if (next !== null) { e.preventDefault(); radios[next].focus(); radios[next].checked = true; apply(keyOf(radios[next])); }
       });
     });
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const radio = radios.find(r => r.id === tab.getAttribute('for'));
+        if (radio) { radio.checked = true; apply(keyOf(radio)); }
+      });
+    });
+    // keep the label list in sync with the radio state on every change
+    radios.forEach(radio => radio.addEventListener('change', () => {
+      if (!radio.checked) return;
+      const label = tabs.find(t => t.getAttribute('for') === radio.id);
+      if (label) {
+        tabs.forEach(t => t.classList.toggle('is-on', t === label));
+        label.setAttribute('aria-selected', 'true');
+      }
+    }));
 
     const initial = kind === 'joule' ? 'lite' : kind === 'clerkbox' ? 'idle' : '1';
     apply(initial);

@@ -20,7 +20,7 @@
   <link rel="icon" href="favicon.svg?v=20261025" type="image/svg+xml">
   <link rel="icon" href="favicon-32x32.png?v=20261025" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261025">
-  <link rel="stylesheet" href="styles.css?v=20261025f">
+  <link rel="stylesheet" href="styles.css?v=20261025g">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"XMZF vAI","url":"https://xmzf.space/","email":"hi@xmzf.space","sameAs":["https://github.com/XMZF-vAI","https://github.com/xmzf"]}</script>
 </head>
 <body>
@@ -85,11 +85,11 @@
             <p class="product-tagline">你的 AI 同事，<br>运行在自己的电脑上。</p>
             <p class="product-desc">开源、本地优先的 AI 桌面工作台。把多模型对话、工具执行、子 Agent 与技能放进同一个窗口。</p>
             <div class="preview" data-preview="clerkbox">
-              <div class="preview-tabs" role="tablist" aria-label="ClerkBox 代理状态">
-                <button type="button" class="pv-tab" role="tab" aria-selected="true" data-state="idle">待命</button>
-                <button type="button" class="pv-tab" role="tab" aria-selected="false" data-state="think">推理</button>
-                <button type="button" class="pv-tab" role="tab" aria-selected="false" data-state="act">执行</button>
-                <button type="button" class="pv-tab" role="tab" aria-selected="false" data-state="done">完成</button>
+              <div class="preview-tabs" role="radiogroup" aria-label="ClerkBox 代理状态">
+                <input type="radio" name="pv-clerkbox" id="pv-clerkbox-idle" class="pv-radio" data-state="idle" checked><label class="pv-tab" for="pv-clerkbox-idle">待命</label>
+                <input type="radio" name="pv-clerkbox" id="pv-clerkbox-think" class="pv-radio" data-state="think"><label class="pv-tab" for="pv-clerkbox-think">推理</label>
+                <input type="radio" name="pv-clerkbox" id="pv-clerkbox-act" class="pv-radio" data-state="act"><label class="pv-tab" for="pv-clerkbox-act">执行</label>
+                <input type="radio" name="pv-clerkbox" id="pv-clerkbox-done" class="pv-radio" data-state="done"><label class="pv-tab" for="pv-clerkbox-done">完成</label>
               </div>
               <div class="preview-body">
                 <p class="pv-line"><span class="pv-dot" data-state="idle"></span><b>待命</b>会话与记忆已就绪，全部留在本地。</p>
@@ -111,10 +111,10 @@
             <p class="product-tagline">一份订阅，<br>接入多款模型。</p>
             <p class="product-desc">AI 编程订阅。订阅额度按官方 API 牌价计，可在模型间通用，并兼容 OpenAI 与 Anthropic 协议。</p>
             <div class="preview" data-preview="joule">
-              <div class="preview-tabs" role="tablist" aria-label="Joule 订阅档位">
-                <button type="button" class="pv-tab" role="tab" aria-selected="true" data-plan="lite">Lite · $1</button>
-                <button type="button" class="pv-tab" role="tab" aria-selected="false" data-plan="plus">Plus · $5</button>
-                <button type="button" class="pv-tab" role="tab" aria-selected="false" data-plan="pro">Pro · $13</button>
+              <div class="preview-tabs" role="radiogroup" aria-label="Joule 订阅档位">
+                <input type="radio" name="pv-joule" id="pv-joule-lite" class="pv-radio" data-plan="lite" checked><label class="pv-tab" for="pv-joule-lite">Lite · $1</label>
+                <input type="radio" name="pv-joule" id="pv-joule-plus" class="pv-radio" data-plan="plus"><label class="pv-tab" for="pv-joule-plus">Plus · $5</label>
+                <input type="radio" name="pv-joule" id="pv-joule-pro" class="pv-radio" data-plan="pro"><label class="pv-tab" for="pv-joule-pro">Pro · $13</label>
               </div>
               <div class="preview-body">
                 <table class="plan-table">
@@ -143,10 +143,10 @@
             <p class="product-tagline">拍一道题，<br>学会一道题。</p>
             <p class="product-desc">上传题目照片或直接输入问题。AI 分步讲解、画图演示、语音陪读，还会主动提问。</p>
             <div class="preview" data-preview="learn">
-              <div class="preview-tabs" role="tablist" aria-label="vAI Learn 三步流程">
-                <button type="button" class="pv-tab" role="tab" aria-selected="true" data-step="1">01 拍题</button>
-                <button type="button" class="pv-tab" role="tab" aria-selected="false" data-step="2">02 解析</button>
-                <button type="button" class="pv-tab" role="tab" aria-selected="false" data-step="3">03 追问</button>
+              <div class="preview-tabs" role="radiogroup" aria-label="vAI Learn 三步流程">
+                <input type="radio" name="pv-learn" id="pv-learn-1" class="pv-radio" data-step="1" checked><label class="pv-tab" for="pv-learn-1">01 拍题</label>
+                <input type="radio" name="pv-learn" id="pv-learn-2" class="pv-radio" data-step="2"><label class="pv-tab" for="pv-learn-2">02 解析</label>
+                <input type="radio" name="pv-learn" id="pv-learn-3" class="pv-radio" data-step="3"><label class="pv-tab" for="pv-learn-3">03 追问</label>
               </div>
               <div class="preview-body preview-math">
                 <p class="pv-math" data-step="1">上传题目照片，或直接输入问题。</p>
@@ -227,7 +227,7 @@
   </main>
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="fluid.js?v=20261025b" defer></script>
-  <script src="app.js?v=20261025e" defer></script>
+  <script src="app.js?v=20261025g" defer></script>
   <noscript><style>.product-tabs,.motion-toggle,.copy-email{display:none}.product-panel[hidden]{display:grid;margin-top:24px}.hero{height:100svh}</style></noscript>
 </body>
 </html>
