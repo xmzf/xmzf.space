@@ -88,10 +88,14 @@
   // A component library earns trust by letting you operate the thing. Each
   // product panel gets a real switcher: agent states, tier limits, learning
   // steps. The numbers come from each product's own site, not from us.
+  // Every figure below is taken from Joule's own pricing and limits tables.
   const JOULE_PLANS = {
-    lite: { 'kimi-pro': '27', 'kimi-pro-cap': '$2', glm: '46', 'glm-cap': '$2', ds: '482', 'ds-cap': '$8', 'kimi-k2': '58', 'kimi-k2-cap': '$4' },
-    plus: { 'kimi-pro': '181', 'kimi-pro-cap': '$12', glm: '307', 'glm-cap': '$12', ds: '3,217', 'ds-cap': '$50', 'kimi-k2': '392', 'kimi-k2-cap': '$25' },
-    pro:  { 'kimi-pro': '543', 'kimi-pro-cap': '$37', glm: '921', 'glm-cap': '$37', ds: '9,652', 'ds-cap': '$150', 'kimi-k2': '1,178', 'kimi-k2-cap': '$75' }
+    lite: { price: '约 $1.3', quota: '$8', win: '$1.5', week: '$4', conc: '3',
+            'kimi-pro': '27', 'kimi-pro-cap': '$2', glm: '46', 'glm-cap': '$2', ds: '482', 'ds-cap': '$8', 'kimi-k2': '58', 'kimi-k2-cap': '$4' },
+    plus: { price: '约 $5.6', quota: '$50', win: '$10', week: '$25', conc: '5',
+            'kimi-pro': '181', 'kimi-pro-cap': '$12', glm: '307', 'glm-cap': '$12', ds: '3,217', 'ds-cap': '$50', 'kimi-k2': '392', 'kimi-k2-cap': '$25' },
+    pro:  { price: '约 $19', quota: '$150', win: '$30', week: '$75', conc: '10',
+            'kimi-pro': '543', 'kimi-pro-cap': '$37', glm: '921', 'glm-cap': '$37', ds: '9,652', 'ds-cap': '$150', 'kimi-k2': '1,178', 'kimi-k2-cap': '$75' }
   };
   const CLERK_STATES = ['idle', 'think', 'act', 'done'];
 

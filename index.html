@@ -20,7 +20,7 @@
   <link rel="icon" href="favicon.svg?v=20261025" type="image/svg+xml">
   <link rel="icon" href="favicon-32x32.png?v=20261025" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261025">
-  <link rel="stylesheet" href="styles.css?v=20261025g">
+  <link rel="stylesheet" href="styles.css?v=20261025h">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"XMZF vAI","url":"https://xmzf.space/","email":"hi@xmzf.space","sameAs":["https://github.com/XMZF-vAI","https://github.com/xmzf"]}</script>
 </head>
 <body>
@@ -108,15 +108,22 @@
           <div class="product-copy" data-reveal>
             <p class="product-label">02 / AI CODING SUBSCRIPTION</p>
             <h3>Joule <small>Token Plan</small></h3>
-            <p class="product-tagline">一份订阅，<br>接入多款模型。</p>
-            <p class="product-desc">AI 编程订阅。订阅额度按官方 API 牌价计，可在模型间通用，并兼容 OpenAI 与 Anthropic 协议。</p>
+            <p class="product-tagline">一个 Key，<br>接进国产模型。</p>
+            <p class="product-desc">AI 编程订阅。一个 Key 接进 DeepSeek、GLM、Kimi、MiniMax 的在售模型，兼容 OpenAI 与 Anthropic 协议。</p>
             <div class="preview" data-preview="joule">
               <div class="preview-tabs" role="radiogroup" aria-label="Joule 订阅档位">
-                <input type="radio" name="pv-joule" id="pv-joule-lite" class="pv-radio" data-plan="lite" checked><label class="pv-tab" for="pv-joule-lite">Lite · $1</label>
-                <input type="radio" name="pv-joule" id="pv-joule-plus" class="pv-radio" data-plan="plus"><label class="pv-tab" for="pv-joule-plus">Plus · $5</label>
-                <input type="radio" name="pv-joule" id="pv-joule-pro" class="pv-radio" data-plan="pro"><label class="pv-tab" for="pv-joule-pro">Pro · $13</label>
+                <input type="radio" name="pv-joule" id="pv-joule-lite" class="pv-radio" data-plan="lite" checked><label class="pv-tab" for="pv-joule-lite">Lite · 约 $1.3</label>
+                <input type="radio" name="pv-joule" id="pv-joule-plus" class="pv-radio" data-plan="plus"><label class="pv-tab" for="pv-joule-plus">Plus · 约 $5.6</label>
+                <input type="radio" name="pv-joule" id="pv-joule-pro" class="pv-radio" data-plan="pro"><label class="pv-tab" for="pv-joule-pro">Pro · 约 $19</label>
               </div>
               <div class="preview-body">
+                <div class="plan-summary">
+                  <div><b data-cell="price">约 $1.3</b><span>月订阅</span></div>
+                  <div><b data-cell="quota">$8</b><span>月额度</span></div>
+                  <div><b data-cell="win">$1.5</b><span>5h 窗口</span></div>
+                  <div><b data-cell="week">$4</b><span>周上限</span></div>
+                  <div><b data-cell="conc">3</b><span>并发请求</span></div>
+                </div>
                 <table class="plan-table">
                   <caption>每 5 小时预估请求次数，按模型计</caption>
                   <thead><tr><th scope="col">模型</th><th scope="col">预估请求 / 5h</th><th scope="col">月度上限</th></tr></thead>
@@ -127,11 +134,11 @@
                     <tr><th scope="row">Kimi K2.6</th><td data-cell="kimi-k2">58</td><td data-cell="kimi-k2-cap">$4</td></tr>
                   </tbody>
                 </table>
-                <p class="pv-foot">限时免费模型：MiniMax M3 Free、MiniMax M3.1 Flash，按日 token 限额独立执行。</p>
+                <p class="pv-foot">额度按 5 小时窗口、周上限、月额度三层计算。限时免费模型：MiniMax M3 Free、MiniMax M3.1 Flash，按日 token 限额独立执行。</p>
               </div>
             </div>
-            <ul class="fact-list"><li>5 小时滚动窗口，重置时间可见</li><li>提供模型广场、控制台与接入文档</li><li>热土账号登录，无隐式自动扣款</li></ul>
-            <div class="product-actions"><a class="primary-link joule-button" href="https://joule.xmzf.space/#pricing">查看订阅 <span>↗</span></a><a class="text-link" href="https://joule.xmzf.space/docs">接入文档</a></div>
+            <ul class="fact-list"><li>5 小时窗口、周上限、月额度三层，重置时间可见</li><li>模型广场、控制台与接入文档，每笔用量逐笔可查</li><li>按月购买，到期就停，无隐式自动扣费</li></ul>
+            <div class="product-actions"><a class="primary-link joule-button" href="https://joule.xmzf.space/#pricing">查看订阅 <span>↗</span></a><a class="text-link" href="https://joule.xmzf.space/docs">接入文档</a><a class="text-link" href="https://joule.xmzf.space/agreement.html">使用约定</a></div>
           </div>
         </article>
 
@@ -227,7 +234,7 @@
   </main>
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="fluid.js?v=20261025b" defer></script>
-  <script src="app.js?v=20261025g" defer></script>
+  <script src="app.js?v=20261025h" defer></script>
   <noscript><style>.product-tabs,.motion-toggle,.copy-email{display:none}.product-panel[hidden]{display:grid;margin-top:24px}.hero{height:100svh}</style></noscript>
 </body>
 </html>
