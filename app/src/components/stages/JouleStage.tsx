@@ -24,6 +24,7 @@ export function JouleStage() {
 
       <Glass className="stage-inner" style={{ borderRadius: 28 }}>
         <SegmentedControl
+          className="plan-switch"
           aria-label="订阅档位"
           items={PLANS.map((p) => ({ value: p.id, label: p.name }))}
           value={plan}

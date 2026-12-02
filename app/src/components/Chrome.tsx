@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Button, Glass, Toolbar, ToolbarTitle } from "glisse";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Sparkle } from "./icons";
+import { ArrowUpRight, Sparkle } from "./icons";
 import { PRODUCTS } from "../data/site";
 import { SOCIALS } from "../data/site";
 
@@ -25,23 +25,17 @@ export function TopBar({ progress, onJump }: Props) {
         <i style={{ ["--p" as string]: progress }} />
       </div>
 
-      <header className="topbar" style={{ opacity: scrolled ? 1 : 0.001 }}>
+      <header className="topbar">
+        <Glass style={{ borderRadius: 999, padding: "8px 16px" }}>
+          <a className="wordmark" href="#top" aria-label="XMZF vAI 首页">
+            <b>XMZF</b>
+            <span>vAI</span>
+          </a>
+        </Glass>
+
         <Toolbar
           aria-label="站点工具栏"
           items={[
-            [
-              {
-                label: "返回顶部",
-                icon: <ChevronLeft />,
-                onSelect: () => window.scrollTo({ top: 0, behavior: "smooth" }),
-              },
-              {
-                label: "产品",
-                icon: <ChevronRight />,
-                onSelect: () => onJump("products"),
-              },
-            ],
-            <ToolbarTitle title="XMZF vAI" subtitle="AI 产品与创意工作室" />,
             "spacer",
             [
               {

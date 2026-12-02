@@ -22,7 +22,7 @@ export function ProductIndex() {
             <span className="mono">{p.index}</span>
             <span className="mono">{p.kind}</span>
           </div>
-          <div className={`prod-mark${p.logoDark ? " on-dark" : ""}`}>
+          <div className="prod-mark">
             <img src={p.logo} alt="" />
           </div>
           <h3>{p.name}</h3>

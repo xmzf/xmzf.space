@@ -8,8 +8,9 @@ export interface Product {
   claim: string;
   body: string;
   accent: string;
+  /** The app-icon chip: a plate in the product's own colours, so a mark drawn
+      for a dark ground (ClerkBox) still reads on a light one. */
   logo: string;
-  logoDark?: boolean;
   backdrop: string;
   site: string;
   cta: string;
@@ -26,8 +27,7 @@ export const PRODUCTS: Product[] = [
     claim: "你的 AI 同事，运行在自己的电脑上。",
     body: "开源、本地优先的 AI 桌面工作台。多模型对话、工具执行、子 Agent 与技能放在同一个窗口里，会话与记忆都留在本地。",
     accent: "#C8F169",
-    logo: "/img/clerkbox.png",
-    logoDark: true,
+    logo: "/img/chip-clerk.png",
     backdrop: "/img/bd-clerk.jpg",
     site: "https://clerkbox.xmzf.space/",
     cta: "下载 ClerkBox",
@@ -50,7 +50,7 @@ export const PRODUCTS: Product[] = [
     claim: "一个 Key，接进国产模型。",
     body: "AI 编程订阅。一个 Key 接进 DeepSeek、GLM、Kimi、MiniMax 的在售模型，兼容 OpenAI 与 Anthropic 协议。按月购买，到期就停，没有隐式自动扣费。",
     accent: "#F07A0A",
-    logo: "/img/joule.png",
+    logo: "/img/chip-joule.png",
     backdrop: "/img/bd-joule.jpg",
     site: "https://joule.xmzf.space/",
     cta: "查看订阅",
@@ -73,7 +73,7 @@ export const PRODUCTS: Product[] = [
     claim: "拍一道题，学会一道题。",
     body: "上传题目照片或直接输入问题。AI 分步讲解、画图演示、语音陪读，讲完还会反过来问你，确认你真的懂了。",
     accent: "#2F5BEA",
-    logo: "/img/learn-mark.png",
+    logo: "/img/chip-learn.png",
     backdrop: "/img/bd-learn.jpg",
     site: "https://learn.xmzf.space/",
     cta: "开始使用",
@@ -95,7 +95,7 @@ export const PRODUCTS: Product[] = [
     claim: "把想法，锻造成能听的播客。",
     body: "说出主题、上传资料，工坊替你联网研究、写稿、配音，几分钟交付一条可下载的完整播客。把内容交给工具，把判断留给自己。",
     accent: "#FF7A29",
-    logo: "/img/podforge-glyph.svg",
+    logo: "/img/chip-pf.png",
     backdrop: "/img/bd-pf.jpg",
     site: "https://pf.xmzf.space/",
     cta: "开始创作",

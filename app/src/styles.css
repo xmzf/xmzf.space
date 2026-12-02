@@ -160,7 +160,9 @@ ul {
   inset: 0 0 auto;
   z-index: 40;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
   padding: 14px var(--gutter);
   pointer-events: none;
 }
@@ -174,8 +176,9 @@ ul {
   align-items: baseline;
   gap: 6px;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 15px;
   letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .wordmark em {
@@ -287,19 +290,17 @@ ul {
 }
 
 .hero-chip-mark {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   flex: none;
-  border-radius: 10px;
-  background: #fff;
   display: grid;
   place-items: center;
   overflow: hidden;
 }
 
 .hero-chip-mark img {
-  width: 72%;
-  height: 72%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
@@ -467,13 +468,11 @@ ul {
   place-items: center;
   width: 64px;
   height: 64px;
-  border-radius: 18px;
-  background: rgb(255 255 255 / 0.92);
 }
 
 .prod-mark img {
-  width: 66%;
-  height: 66%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
@@ -596,6 +595,14 @@ ul {
   padding: clamp(16px, 2.2vw, 30px);
   display: grid;
   gap: 14px;
+  justify-items: stretch;
+}
+
+/* Glisse sizes its own segments; a stretched control would drift out of
+   step with the sliding thumb. */
+.stage-inner .lg-segmented,
+.plan-switch {
+  justify-self: start;
 }
 
 .stage-cap {
@@ -1334,6 +1341,10 @@ ul {
   transform: translateX(-50%);
   z-index: 38;
   max-width: calc(100vw - 24px);
+}
+
+.dock .lg-tab-bar {
+  max-width: 100%;
 }
 
 /* ── Studio rows ──────────────────────────────────────────── */
