@@ -1,35 +1,56 @@
-# XMZF vAI — 主站设计规范（2026 改版）
+# XMZF vAI — 主站设计规范（2026 改版 · React + Liquid Glass）
 
-## 定位
-一本可交互的产品目录。暖米色纸张底、黑色文字、细微纸纹；每个产品一个点缀色。
-不用深色玻璃与霓虹，用印刷品的克制换取质感。
+## 技术栈
+- React 19 + Vite 8 + TypeScript，源码在 `app/`
+- 界面全部用 [glisse](https://github.com/0kzh/glisse)（iOS 26 Liquid Glass 的 React 实现）搭建
+- 首页的镜头飞行用 [scroll-world](https://github.com/oso95/scroll-world) 的 scrub 引擎（`app/src/vendor/scrub-engine.js`）
+- 源码在 `app/`，构建产物在仓库根目录（静态托管直接服务根目录）
 
-## 视觉令牌
-- 纸 `--paper #ECE9E2` / 深纸 `--paper-2 #E3DFD6` / 墨 `--ink #141412`
-- 产品色：ClerkBox `#6E9A12`、Joule `#F07A0A`、Learn `#2F5BEA`、PodForge `#FF7A29`
-- 字体：DM Sans（本地 ttf）+ 系统中英文字体；等宽用 ui-monospace
-- 版心 1440，页面留白 `--g: clamp(20px,4vw,56px)`
+```sh
+cd app && npm ci && npm run build
+# 再把 app/dist 的内容复制到仓库根目录，或直接跑根目录的 ./build.sh
+```
 
-## 页面结构
-1. 首屏：巨型中文标题「把 AI 做成〔胶囊〕趁手的工具。」胶囊内轮播四个产品标志；点阵画布随指针散开；右上角广州实时时间。
-2. 产品目录：四栏，编号 + 标志 + 名称 + 类别，悬停时底部色条推进。
-3. 四个产品跨页：左文案右演示，文案与演示左右交替。
-   - ClerkBox：桌面应用窗口，逐条播放 ReAct 工具循环。
-   - Joule：能量表，切换三档时价格与三层额度、模型请求数同步更新。
-   - vAI Learn：作业纸，勾股三角形自动描线，三步话术轮播。
-   - PodForge：节目卡片，三步流程依次亮起，声波条错落升起，播放线扫过。
-4. 工作室：四项服务超大字列表，悬停整行反色。
-5. 关于：旧名「XMZF Studio」「vAI」被橙线依次划去。
-6. Fluxion：全黑章节，成员名绕轨缓转，治理数字滚动计数。
-7. 联系：大字邮箱 + 复制按钮；页脚为巨型字标。
+## 视觉方向
+深空底色 + 玻璃。玻璃必须有东西可折射：每个产品舞台与飞行场景都带
+`data-glisse-backdrop`，否则玻璃只剩一圈轮廓。颜色只用 `--lg-*` 变量与
+产品色，不覆盖组件自身的材质。
 
-## 交互约定
-- 档位与步骤都用 `role=radio` / `role=tab`，支持方向键。
-- 所有演示在进入视口时触发一次（`enter` 事件），不循环打扰。
-- `prefers-reduced-motion` 时全部退化为静态可见。
-- 关闭 JS 时所有内容与外链仍完整可读。
+| 用途 | 色值 |
+| --- | --- |
+| 页面底 | `#08080c` |
+| ClerkBox | `#C8F169` |
+| Joule | `#F07A0A` |
+| vAI Learn | `#2F5BEA` |
+| PodForge | `#FF7A29` |
+
+## 首页：镜头飞行
+scroll-world 引擎负责相机，React 负责玻璃上的字。
+
+1. `Flight.tsx` 挂载引擎（6 个场景，`diveScroll 1.05`），并把引擎自己的
+   文案层、导航、进度条藏掉，换成本站的玻璃组件。
+2. React 的文案层按引擎同一套数学算每个场景的透明度与位移，所以两者严丝合缝。
+3. 场景静帧在 `app/public/img/scene-*.jpg`，由 `app/tools/scenes.py` 生成
+   （透视网格地面 + 悬浮积木 + 光晕）。
+4. 滑过飞行段后 `.flew` 隐藏引擎的固定层，页面回到普通滚动。
+
+## 产品区
+四个产品各占一跨页：左文案右演示。
+- ClerkBox：桌面窗口，按钮重放一轮 ReAct 工具循环，遇到危险命令弹出确认。
+- Joule：SegmentedControl 切三档，价格、三层额度（Progress）与模型请求数联动。
+- vAI Learn：SegmentedControl 切三步，勾股三角形随场景描线。
+- PodForge：三步依次亮起，声波条随播放推进。
+
+## 其余
+- 工作室：超大字服务列表，每行一个 Menu。
+- Fluxion：ScrollArea 装成员列表，治理数字滚动计数，章程摘要用 Dialog。
+- 联系：邮箱复制用 Button；写信表单用 Modal（RadioGroup + Input）；常见问题用 Sheet。
+
+## 无障碍
+所有无可见文字的控件都带 `aria-label`；Dialog / Modal / Sheet 都有标题；
+图标只传 SVG、不在组件内定尺寸定色；减少动效由组件库与 `prefers-reduced-motion` 共同处理。
 
 ## 部署清单
-- 上线文件：`index.html`、`styles.css`、`app.js`、`fonts.css`、`404.html`、`sitemap.xml`
-- 新增资源：`assets/joule-glyph.png`、`assets/podforge.svg`、`assets/podforge-glyph.svg`
-- 已废弃：`fluid.js`（旧流体画布）、`fluid-test.html`、`index-en.html`
+- 根目录：`index.html`、`assets/`、`img/`、`build.sh`
+- 源码：`app/`（`npm ci && npm run build`）
+- 废弃：`styles.css`、`app.js`、`fluid.js`（旧静态版，已移除）
