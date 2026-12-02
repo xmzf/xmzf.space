@@ -207,72 +207,127 @@ ul {
 
 .hero {
   position: relative;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 116px 0 96px;
   isolation: isolate;
+  overflow: hidden;
+  padding: clamp(140px, 22vh, 220px) 0 clamp(56px, 9vh, 104px);
 }
 
-.hero-bg {
+/* One soft light, nothing else: the glass needs something to catch, but the
+   page must not look like a rendered scene. */
+.hero-glow {
   position: absolute;
-  inset: 0;
-  z-index: -2;
+  inset: -30% -20% 40% -20%;
+  z-index: -1;
+  background:
+    radial-gradient(46% 38% at 68% 26%, rgb(90 120 255 / 0.22), transparent 70%),
+    radial-gradient(38% 32% at 24% 34%, rgb(150 90 220 / 0.14), transparent 72%);
+  filter: blur(20px);
 }
 
-.hero-bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hero-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgb(8 8 12 / 0.72) 0%,
-    rgb(8 8 12 / 0.34) 45%,
-    var(--page) 100%
-  );
+.hero-inner {
+  display: grid;
+  gap: 0;
 }
 
 .hero-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 40px;
+  gap: 8px 28px;
   color: var(--ink-3);
-  margin-bottom: auto;
-  padding-top: 8px;
-}
-
-.hero-meta span {
-  color: var(--ink-2);
+  padding-bottom: clamp(28px, 6vh, 64px);
+  border-bottom: 1px solid var(--hair);
+  margin-bottom: clamp(28px, 5vh, 56px);
 }
 
 .hero-title {
   font-weight: 500;
-  font-size: clamp(52px, 11.4vw, 190px);
-  line-height: 0.94;
-  letter-spacing: -0.055em;
-  margin: 40px 0 0;
-  margin-left: -0.045em;
+  font-size: clamp(44px, 8.6vw, 132px);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  margin-left: -0.035em;
 }
 
-.hero-title .row {
+.hero-lede {
+  margin-top: clamp(20px, 3vh, 32px);
+  max-width: 36em;
+  color: var(--ink-2);
+  font-size: clamp(15px, 1.25vw, 18px);
+}
+
+.hero-products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: clamp(32px, 5vh, 56px);
+}
+
+.hero-chip {
   display: flex;
   align-items: center;
-  gap: 0.06em;
-  flex-wrap: nowrap;
-  white-space: nowrap;
-  max-width: 100%;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  border: 1px solid var(--hair);
+  background: rgb(255 255 255 / 0.04);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.4s var(--ease), border-color 0.4s var(--ease),
+    transform 0.4s var(--ease);
 }
 
-.hero-title em {
-  font-style: normal;
-  color: var(--lg-fill);
+.hero-chip:hover {
+  background: rgb(255 255 255 / 0.09);
+  border-color: var(--hair-2);
+  transform: translateY(-2px);
+}
+
+.hero-chip.on {
+  background: rgb(255 255 255 / 0.1);
+  border-color: var(--hair-2);
+}
+
+.hero-chip-mark {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 10px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.hero-chip-mark img {
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+}
+
+.hero-chip-text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.hero-chip-text b {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.hero-chip-text small {
+  font-size: 11px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(28px, 4vh, 44px);
 }
 
 .logo-lens {
@@ -287,56 +342,15 @@ ul {
 
 /* Four product marks in one glass capsule: the current one is lit, the rest
    recede. Clicking a mark jumps to that product's spread. */
-.lens-capsule {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.16em;
-  padding: 0.22em;
-  margin: 0 0.1em;
-  border-radius: 99px;
-  background: rgb(255 255 255 / 0.07);
-  border: 1px solid rgb(255 255 255 / 0.14);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  vertical-align: middle;
-  flex: none;
-}
 
-.cap {
-  position: relative;
-  width: 1.16em;
-  height: 1.16em;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  overflow: hidden;
-  background: transparent;
-  opacity: 0.42;
-  filter: saturate(0.5);
-  transition: opacity 0.55s var(--ease), filter 0.55s var(--ease),
-    transform 0.55s var(--ease);
-}
 
-.cap img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
 
-.cap.on {
-  opacity: 1;
-  filter: saturate(1);
-  transform: scale(1.08);
-}
 
-.cap.on::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border-radius: 50%;
-  border: 1.5px solid rgb(255 255 255 / 0.55);
-  pointer-events: none;
-}
+
+
+
+
+
 
 @media (prefers-reduced-motion: reduce) {
   .cap {
@@ -585,11 +599,8 @@ ul {
 }
 
 .stage-cap {
-  position: absolute;
-  left: 20px;
-  bottom: 14px;
-  z-index: 2;
-  color: rgb(255 255 255 / 0.62);
+  margin-top: 4px;
+  color: rgb(255 255 255 / 0.58);
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 0.04em;
@@ -610,6 +621,21 @@ ul {
   padding: 8px 10px;
   border-radius: 10px;
   background: rgb(255 255 255 / 0.08);
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+/* While a run is playing, the lines that have not come yet stay out of the
+   way. When nothing is playing, every line is simply there. */
+.term.playing .term-row {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.term.playing .term-row.show {
+  opacity: 1;
+  transform: none;
 }
 
 .term-row b {
@@ -733,8 +759,10 @@ ul {
 /* Learn sheet */
 
 .tri {
+  display: block;
   width: 100%;
   max-width: 100%;
+  height: auto;
   overflow: visible;
 }
 
@@ -756,6 +784,15 @@ ul {
   stroke: #7ea2ff;
   stroke-width: 2.5;
   stroke-linejoin: round;
+  stroke-dasharray: 560;
+  stroke-dashoffset: 560;
+  animation: tri-draw 1.8s 0.2s var(--ease) both;
+}
+
+@keyframes tri-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .tri-right {
@@ -1096,18 +1133,36 @@ ul {
 
 /* ── Reveal ────────────────────────────────────────────────── */
 
-.reveal {
-  opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+/* Content is never hidden by default: should the observer never fire, the
+   page is still readable. The animation only plays once .shown is added. */
+.reveal.shown {
+  animation: reveal-rise 0.9s var(--ease) both;
 }
 
-.reveal.shown {
-  opacity: 1;
-  transform: none;
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ── Responsive ────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .hero-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-products {
+    grid-template-columns: 1fr;
+  }
+}
 
 @media (max-width: 1180px) {
   .prod-index {
@@ -1405,157 +1460,5 @@ ul {
 @media (max-width: 680px) {
   .dock {
     bottom: max(8px, env(safe-area-inset-bottom));
-  }
-}
-
-/* ── The flight: scroll-world's camera, with our glass on top ── */
-
-.world {
-  position: relative;
-  z-index: 1;
-}
-
-/* The engine's own chrome is replaced: its copy layer, its nav and its
-   scrollbar would double up with the site's. */
-/* The engine's sky shows through while two scenes dissolve; keep it dark and
-   quiet so the seam never flashes light. */
-.world .sw-sky__glow {
-  opacity: 0.22;
-}
-
-.world .sw-copylayer,
-.world .sw-topbar,
-.world .sw-route,
-.world .sw-hint,
-.world .sw-scrollbar {
-  display: none;
-}
-
-.flew .world .sw-sky,
-.flew .world .sw-stage,
-.flew .flight-ui {
-  display: none;
-}
-
-.flight-ui {
-  position: fixed;
-  inset: 0;
-  z-index: 25;
-  pointer-events: none;
-}
-
-.flight-card {
-  position: absolute;
-  left: clamp(18px, 5vw, 64px);
-  top: 0;
-  bottom: 0;
-  width: min(46vw, 540px);
-  display: flex;
-  align-items: center;
-  will-change: opacity, transform;
-}
-
-.flight-glass {
-  width: 100%;
-  padding: clamp(20px, 2.4vw, 32px);
-  display: grid;
-  gap: 14px;
-  border-radius: 28px;
-}
-
-.flight-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.flight-chip {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  background: rgb(255 255 255 / 0.9);
-}
-
-.flight-chip img {
-  width: 74%;
-  height: 74%;
-  object-fit: contain;
-}
-
-.flight-eyebrow {
-  color: var(--accent, #fff);
-  letter-spacing: 0.14em;
-}
-
-.flight-title {
-  font-weight: 600;
-  font-size: clamp(26px, 3.4vw, 50px);
-  line-height: 1.06;
-  letter-spacing: -0.035em;
-  margin: 0;
-  text-shadow: 0 2px 24px rgb(0 0 0 / 0.45);
-}
-
-.flight-body {
-  color: var(--ink-2);
-  font-size: clamp(14px, 1.05vw, 16px);
-  max-width: 34em;
-}
-
-.flight-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin: 2px 0 0;
-}
-
-.flight-tags li {
-  padding: 5px 12px;
-  border-radius: 99px;
-  font-size: 12px;
-  color: var(--ink);
-  background: rgb(255 255 255 / 0.1);
-  border: 1px solid rgb(255 255 255 / 0.16);
-}
-
-.flight-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 4px;
-}
-
-.flight-links a {
-  padding: 8px 14px;
-  border-radius: 99px;
-  font-size: 13px;
-  color: var(--ink);
-  background: rgb(255 255 255 / 0.08);
-  border: 1px solid rgb(255 255 255 / 0.14);
-  transition: background 0.3s, transform 0.3s var(--ease);
-}
-
-.flight-links a:hover {
-  background: rgb(255 255 255 / 0.16);
-  transform: translateY(-2px);
-}
-
-.flight-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 4px;
-}
-
-@media (max-width: 860px) {
-  .flight-card {
-    left: clamp(16px, 5vw, 64px);
-    right: clamp(16px, 5vw, 64px);
-    width: auto;
-    align-items: flex-end;
-    padding-bottom: calc(clamp(96px, 16vh, 140px) + env(safe-area-inset-bottom));
   }
 }

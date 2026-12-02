@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Glass } from "glisse";
-import { Footer, TopBar } from "./components/Chrome";
-import { Flight } from "./components/Flight";
+import { Footer, Hero, TopBar } from "./components/Chrome";
 import { SectionNav } from "./components/SectionNav";
 import { ProductIndex, ProductSpread } from "./sections/Products";
 import { Studio } from "./sections/Studio";
@@ -10,22 +9,64 @@ import { Fluxion } from "./sections/Fluxion";
 import { Contact } from "./sections/Contact";
 import { PRODUCTS } from "./data/site";
 
-/** Reveals sections as they come into view, once each. */
+/**
+ * Reveals sections as they come into view. The observer is an enhancement,
+ * never a gate: a scroll pass and a timer reveal everything regardless, so a
+ * browser that never fires the observer can't leave the page blank.
+ */
 function useReveal() {
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
+    if (!els.length) return;
+
+    const show = (el: HTMLElement) => {
+      if (!el.classList.contains("shown")) el.classList.add("shown");
+    };
+
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (!e.isIntersecting) return;
-          e.target.classList.add("shown");
+          show(e.target as HTMLElement);
           io.unobserve(e.target);
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0, rootMargin: "0px 0px -10% 0px" },
     );
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+
+    // Fallback one: anything already within the viewport shows at once.
+    const pass = () => {
+      els.forEach((el) => {
+        if (el.classList.contains("shown")) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < innerHeight * 0.92 && r.bottom > 0) show(el);
+      });
+    };
+    pass();
+
+    // Fallback two: on every scroll, whatever has come into view shows.
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        pass();
+      });
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+
+    // Fallback three: if nothing ever arrives, the page is still whole.
+    const timer = window.setTimeout(() => els.forEach(show), 2500);
+
+    return () => {
+      io.disconnect();
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", onScroll);
+      window.clearTimeout(timer);
+    };
   }, []);
 }
 
@@ -81,7 +122,7 @@ export default function App() {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const [flew, setFlew] = useState(false);
+
 
   return (
     <>
@@ -89,9 +130,7 @@ export default function App() {
       <SectionNav />
 
       <main id="main">
-        <div className={flew ? "flew" : ""}>
-          <Flight onLeave={setFlew} />
-        </div>
+        <Hero />
 
         <section className="sec" id="products" aria-labelledby="products-title">
           <div className="wrap">

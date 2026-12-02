@@ -41,9 +41,31 @@ export function ClerkStage() {
     }, 620);
   };
 
-  useEffect(() => () => window.clearInterval(timer.current), []);
+  useEffect(() => {
+    // The run plays on its own: it must not wait for a scroll event that may
+    // never come.
+    const id = window.setTimeout(() => {
+      setRunning(true);
+      timer.current = window.setInterval(() => {
+        setStep((s) => {
+          if (s >= lines.length - 1) {
+            window.clearInterval(timer.current);
+            setRunning(false);
+            return s;
+          }
+          return s + 1;
+        });
+      }, 620);
+    }, 700);
+    return () => {
+      window.clearTimeout(id);
+      window.clearInterval(timer.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const shown = step >= 5 ? lines.slice(0, 5) : lines.slice(0, step + 1);
+  const playing = running || step < lines.length - 1;
   const gate = lines[4];
 
   return (
@@ -71,11 +93,12 @@ export function ClerkStage() {
           </div>
         </div>
 
-        <div className="term">
-          {shown.map((l, i) => (
+        <div className={`term${playing ? " playing" : ""}`}>
+          {lines.map((l, i) => (
             <div
               key={i}
               className={[
+                i <= step ? "show" : "",
                 "term-row",
                 l.who === "你" ? "you" : "",
                 l.gate ? "gate" : "",
