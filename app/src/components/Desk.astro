@@ -1,0 +1,86 @@
+---
+import { ArrowUp, AudioLines, CalendarClock, ChevronDown, FolderOpen, GitBranch, Minus, PanelLeft, PanelRight, Plus, Search, Settings, Sparkles, Square, Store, X } from '@lucide/astro';
+import type { Chapter } from '../core/state';
+import { getWorkflow } from '../products';
+import '../styles/desk.css';
+
+interface Props { initial?: Chapter }
+const { initial = 'clerkbox' } = Astro.props;
+const { steps } = getWorkflow('serial');
+---
+<div id="studio-desk" data-chapter={initial} data-mode="serial" data-step="0" data-reduced="false" aria-label="ClerkBox 会话与工作流预览">
+  <div class="desk-rig">
+    <div class="desk-titlebar" aria-hidden="true">
+      <div class="desk-caption">
+        <PanelLeft /><span>发布资料核对</span>
+        <span class="desk-directory"><FolderOpen /> 发布准备</span>
+      </div>
+      <div class="desk-window-tools">
+        <span class="desk-vibe"><Sparkles /> VIBE</span>
+        <PanelRight />
+        <span class="desk-window-controls"><Minus /><Square /><X /></span>
+      </div>
+    </div>
+
+    <div class="desk-body">
+      <div class="desk-sidebar" aria-hidden="true">
+        <div class="desk-brand">
+          <img src="/brands/clerkbox.png" alt="" width="30" height="30" />
+          <span><strong>ClerkBox</strong><small>工作空间</small></span>
+        </div>
+        <div class="desk-sidebar-nav">
+          <span class="desk-new"><Plus /> 新会话</span>
+          <span class="desk-search"><Search /> 搜索会话与命令</span>
+          <span><Store /> 技能</span>
+          <span><CalendarClock /> 定时任务</span>
+        </div>
+        <div class="desk-session-group">
+          <span><ChevronDown /><FolderOpen /> 发布准备</span>
+          <span class="desk-session-current">发布资料核对</span>
+        </div>
+        <div class="desk-settings"><Settings /> 设置</div>
+      </div>
+
+      <div class="desk-chat">
+        <div class="desk-thread">
+          <p class="desk-user-message">帮我核对这次发布的规格、用例和限制，再汇总。</p>
+          <section class="desk-graph" aria-label="工作流预览">
+            <header class="desk-graph-header">
+              <GitBranch aria-hidden="true" />
+              <div><strong>工作流</strong><span>发布资料核对</span></div>
+              <span class="desk-count">2 个阶段</span>
+            </header>
+            <p class="desk-graph-note">按脚本静态分析绘制</p>
+            <div class="desk-map" role="group" aria-label="选择工作流步骤">
+              <div class="desk-rail" aria-hidden="true">
+                <svg viewBox="0 0 100 50" fill="none" preserveAspectRatio="none">
+                  <path class="desk-route" d="M0 36 H100" />
+                  <path class="desk-route desk-branch" d="M0 36 V22 Q0 18 4 18 H96 Q100 18 100 22 V36 M0 36 V7 Q0 3 4 3 H96 Q100 3 100 7 V36" />
+                </svg>
+              </div>
+              <div class="desk-phase desk-phase-first">
+                <h3>核对资料 <span>0/3</span></h3>
+                {steps.slice(0, 3).map((name, index) => (
+                  <button type="button" class="desk-node" data-desk-step={index} aria-pressed={index === 0 ? 'true' : 'false'}>
+                    <span class="desk-node-dot" aria-hidden="true"></span>{name}
+                  </button>
+                ))}
+              </div>
+              <div class="desk-phase desk-phase-last">
+                <h3>汇总结果 <span>0/1</span></h3>
+                <button type="button" class="desk-node" data-desk-step="3" aria-pressed="false">
+                  <span class="desk-node-dot" aria-hidden="true"></span>{steps[3]}
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="desk-composer" aria-hidden="true">
+          <span>发送消息，或输入 / 使用技能</span>
+          <div><Plus /><span class="desk-model">选择模型 <ChevronDown /></span><AudioLines /><span class="desk-send"><ArrowUp /></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

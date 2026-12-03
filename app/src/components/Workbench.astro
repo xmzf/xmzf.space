@@ -1,0 +1,133 @@
+---
+import {
+  ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Move,
+} from '@lucide/astro';
+import '../styles/site.css';
+import '../styles/gallery.css';
+import Desk from './Desk.astro';
+import StudioStory from './StudioStory.astro';
+import { demoDefaults, estimateBill, getWorkflow, models, snapshotDate } from '../products';
+import { works } from '../products/catalog';
+
+interface Props { initial?: 'overview' | 'clerkbox' | 'joule' | 'podforge' | 'learn' }
+const { initial = 'overview' } = Astro.props;
+const flow = getWorkflow('serial');
+const bill = estimateBill(demoDefaults.modelId, demoDefaults.millions, demoDefaults.pace, demoDefaults.fx);
+
+---
+<a class="skip" href="#demo">跳到作品演示</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="mast-brand" href="/" data-chapter="overview" aria-label="XMZF vAI 工作室首页">
+      <span class="studio-wordmark">XMZF <em>vAI</em></span>
+    </a>
+    <nav class="mast-nav" aria-label="主导航">
+      <a href="#studio">工作室</a>
+      <a href="#works">产品</a>
+      <a href="#fluxion">联盟</a>
+      <a href="#partners">合作伙伴</a>
+      <a class="mast-contact" href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="demo" class="gallery" data-chapter={initial} aria-label="XMZF vAI 作品导览">
+    <div class="gallery-stage">
+      <div class="atlas-wrap">
+        <img id="atlas-poster" src="/atlas-poster.webp" alt="" width="900" height="660" fetchpriority="high" />
+        <canvas id="atlas" aria-hidden="true"></canvas>
+      </div>
+      <div class="gallery-copy">
+        <section class="gallery-intro" data-intro="overview" hidden={initial !== 'overview'}>
+          <p class="gallery-kicker"><i></i>独立 AI 产品工作室</p>
+          <h1 id="studio-title">把想法<br />做成工具<span>。</span></h1>
+          <p class="gallery-summary">XMZF vAI 为桌面协作、编程、播客和学习做工具。</p>
+          <a class="gallery-action" href="#works">浏览四款产品 <ArrowDown size={15} aria-hidden="true" /></a>
+        </section>
+        {works.map(work =>
+          <section class="gallery-intro product-intro" data-intro={work.id} hidden={initial !== work.id}>
+            <a class="gallery-kicker gallery-back" href="/" data-chapter="overview"><ArrowLeft size={14} aria-hidden="true" /> 工作室总览</a>
+            <div class="gallery-product"><img src={work.mark} alt="" width="40" height="40" />{work.label}</div>
+            <h1>{work.name}</h1>
+            <p class="gallery-summary"><strong>{work.summary}</strong> {work.detail}</p>
+            <a class="gallery-action" href={work.id === 'clerkbox' || work.id === 'joule' ? '#details' : work.href}>
+              {work.id === 'clerkbox' ? '查看桌面工作区演示' : work.id === 'joule' ? '算算能省多少' : `打开 ${work.name}`}
+              {work.id === 'clerkbox' || work.id === 'joule' ? <ArrowDown size={15} aria-hidden="true" /> : <ArrowUpRight size={15} aria-hidden="true" />}
+            </a>
+          </section>
+        )}
+      </div>
+      <button id="reduce-motion" class="gallery-motion" type="button" aria-label="减少动态效果" aria-pressed="false" title="减少动态效果"><Move size={17} aria-hidden="true" /></button>
+    </div>
+    <nav id="works" class="gallery-nav" aria-label="工作室产品">
+      {works.map(work => <a class="work-row gallery-link" data-chapter={work.id} href={`/work/${work.id}/`} aria-current={initial === work.id ? 'page' : undefined} aria-label={`查看 ${work.name} · ${work.label}`}>
+        <img class="brand-mark" src={work.mark} alt="" width="40" height="40" decoding="async" /><span><b>{work.name}</b><small>{work.label}</small></span><ArrowRight size={17} aria-hidden="true" />
+      </a>)}
+    </nav>
+  </section>
+  <section id="details" class="exhibit" data-chapter={initial} hidden={initial === 'overview'} aria-label="产品演示">
+    <div class="exhibit-body">
+      <div class="copy-column">
+        <section class="panel project-panel" data-panel="clerkbox" hidden={initial !== 'clerkbox'} aria-labelledby="clerkbox-title">
+          <h2 id="clerkbox-title">工作流预览</h2>
+          <p class="panel-deck">三个 Agent 核对资料，再交给一人汇总。</p>
+          <div class="flow-settings">
+            <div class="mode-group" role="group" aria-label="工作流编排方式">
+              <button type="button" data-mode="serial" aria-pressed="true">串行</button>
+              <button type="button" data-mode="parallel" aria-pressed="false">并行</button>
+            </div>
+            <div class="flow-metrics" aria-live="polite"><span><strong id="flow-count">{flow.steps.length}</strong> 个步骤</span><span>最大并行度 <strong id="flow-lanes">{flow.lanes}</strong></span></div>
+          </div>
+          <div class="flow-more">
+            <p class="step-description"><span>当前步骤</span><strong id="flow-selected">查规格</strong><span id="flow-instruction">核对接口规格</span></p>
+            <details class="script-details"><summary>查看工作流脚本 <ChevronDown size={15} aria-hidden="true" /></summary><pre><code id="flow-script">{flow.script}</code></pre></details>
+            <a class="product-link" href="https://clerkbox.xmzf.space/" target="_blank" rel="noopener">打开 ClerkBox 官网 <ArrowUpRight size={15} aria-hidden="true" /></a>
+          </div>
+        </section>
+
+        <section class="panel project-panel bill-panel" data-panel="joule" hidden={initial !== 'joule'} aria-labelledby="joule-title">
+          <h2 id="joule-title">用量和月费</h2>
+          <p class="panel-deck">Plus <b>¥39</b>/月，含 $50 模型月额度。</p>
+          <div class="bill-fields">
+            <div class="bill-selects">
+              <label for="bill-model">常用模型<span class="select-wrap"><select id="bill-model">{models.map(model => <option value={model.id} selected={model.id === demoDefaults.modelId}>{model.label}</option>)}</select><ChevronDown size={14} aria-hidden="true" /></span></label>
+              <label for="bill-pace">使用频率<span class="select-wrap"><select id="bill-pace"><option value="even">全月均匀使用</option><option value="week">集中在一周</option><option value="burst">集中在五小时</option></select><ChevronDown size={14} aria-hidden="true" /></span></label>
+            </div>
+            <label class="volume-label" for="bill-volume">月用量 <output id="bill-volume-out" for="bill-volume">{demoDefaults.millions} 百万 Token</output></label>
+            <input type="range" id="bill-volume" min="1" max="100" step="1" value={demoDefaults.millions} aria-label="月用量，单位百万 Token" />
+          </div>
+          <div class="bill-comparison" aria-label="估算账单">
+            <div><small>按量付费</small><strong id="bill-list">¥{bill.listCNY.toFixed(2)}</strong><span id="bill-usd">${bill.listUSD.toFixed(2)} · 估算</span></div>
+            <div><small id="bill-plan">Joule {bill.plan?.label ?? '订阅'}</small><strong id="bill-price">{bill.plan ? `¥${bill.plan.feeCNY}/月` : '—'}</strong></div>
+          </div>
+          <p id="bill-saving" class="bill-saving" aria-live="polite">{bill.savingCNY === null ? bill.reason : `预计每月节省 ¥${bill.savingCNY.toFixed(2)}`}</p>
+          <details class="script-details bill-notes"><summary>估算依据 <ChevronDown size={15} aria-hidden="true" /></summary><p id="bill-detail">{bill.detail} 费率快照 {snapshotDate}，成交价及手续费以商城结算为准。</p></details>
+          <a class="product-link" href="https://joule.xmzf.space/" target="_blank" rel="noopener"><span id="bill-link">查看 Joule 套餐</span> <ArrowUpRight size={15} aria-hidden="true" /></a>
+        </section>
+
+        <section class="panel project-panel" data-panel="podforge" hidden={initial !== 'podforge'} aria-labelledby="podforge-title">
+          <h2 id="podforge-title">双人文稿</h2>
+          <p class="panel-deck">两位主持人，一份分段文稿。</p>
+          <p class="project-description">研究选题、分配台词、逐段改稿，再把确认后的声音接成一期播客。</p>
+          <a class="action primary" href="https://pf.xmzf.space/" target="_blank" rel="noopener">进入 PodForge <ArrowUpRight size={16} aria-hidden="true" /></a>
+        </section>
+        <section class="panel project-panel" data-panel="learn" hidden={initial !== 'learn'} aria-labelledby="learn-title">
+          <h2 id="learn-title">分步讲解</h2>
+          <p class="panel-deck">从一步配方，找到函数的最低点。</p>
+          <p class="project-description">vAI Learn 接收题图和文字，结合公式、图解与分步讲解，帮助学生理清解题思路。</p>
+          <a class="action primary" href="https://learn.xmzf.space/" target="_blank" rel="noopener">进入 vAI Learn <ArrowUpRight size={16} aria-hidden="true" /></a>
+        </section>
+      </div>
+      <div class="scene-column">
+        <div class="viewport">
+          <Desk initial={initial} />
+          <canvas id="instrument" aria-label="工作室互动三维装置"></canvas>
+          <div id="flat-exhibit" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <StudioStory />
+</main>
+<script>import '../core/controller';</script>

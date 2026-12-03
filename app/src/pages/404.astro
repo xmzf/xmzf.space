@@ -1,0 +1,26 @@
+---
+import Site from '../layouts/Site.astro';
+import '../styles/site.css';
+---
+<Site chapter="overview" pageTitle="页面不存在 · XMZF vAI">
+  <main class="missing-page">
+    <p>XMZF <em>vAI</em></p>
+    <h1>页面不存在</h1>
+    <a href="/">返回工作室首页 →</a>
+  </main>
+</Site>
+
+<style>
+  .missing-page {
+    min-height: 100svh;
+    padding: clamp(24px, 8vw, 96px);
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    background: #f6f2e8;
+    color: #211c31;
+  }
+  p { margin: 0; color: #5341a3; font-weight: 700; }
+  h1 { margin: 12px 0 24px; font-size: clamp(2.25rem, 7vw, 5rem); }
+  a { display: inline-flex; align-items: center; min-height: 44px; border-bottom: 1px solid; }
+</style>

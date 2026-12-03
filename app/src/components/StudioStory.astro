@@ -1,0 +1,105 @@
+---
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import { works } from '../products/catalog';
+import '../styles/story.css';
+
+const services = [
+  { name: '网站', detail: '从内容结构与视觉设计到开发上线，制作品牌官网、产品站和活动页。' },
+  { name: '品牌', detail: '为品牌梳理标志、配色和基本识别，便于在网站、产品和宣传物料中使用。' },
+  { name: '交互', detail: '为产品界面与内容项目设计交互、动效和空间体验。' },
+  { name: '维护', detail: '上线后协助更新内容，也可以继续迭代功能。' },
+];
+const members = [
+  { name: 'XMZF vAI', href: '#studio', label: '发起工作室' },
+  { name: '热土工作室', href: 'https://rtstu.com/' },
+  { name: '新启年工作室', href: 'https://newera2625.top/' },
+  { name: 'LaswI 工作室', href: 'https://laswi.com.cn/' },
+  { name: '源点开箱 · NexaBox', href: 'https://nexabox.de/' },
+  { name: 'TX 工作室', href: 'https://txgzsgw.mysxl.cn/' },
+  { name: '星数流光工作室', href: 'https://xslg.qnawa.cn/' },
+];
+const socials = [
+  { name: 'Bilibili', handle: '哔哩哔哩', href: 'https://b23.tv/89YwEi4' },
+  { name: 'X / Twitter', handle: '@xmzfstudio', href: 'https://x.com/xmzfstudio?s=21' },
+  { name: 'YouTube', handle: '@XMZFstudio', href: 'https://www.youtube.com/@XMZFstudio' },
+  { name: 'GitHub', handle: 'XMZF-vAI', href: 'https://github.com/XMZF-vAI' },
+];
+---
+
+<section id="studio" class="studio-story" aria-labelledby="about-title">
+  <div class="story-wrap studio-story-grid">
+    <div>
+      <p class="story-label">关于工作室</p>
+      <h2 id="about-title">把 AI 放进<br />真实的工作里<span>。</span></h2>
+      <p class="story-lead">我们是 XMZF vAI，开发自有 AI 产品，也承接网站、品牌与交互项目。原先以 XMZF Studio 和 vAI 名义发布的作品，现在都可以从这里找到。</p>
+      <a class="story-link" href="#contact">联系工作室 <ArrowRight size={17} aria-hidden="true" /></a>
+    </div>
+    <div class="story-services">
+      <h3>合作方向</h3>
+      <dl>
+        {services.map(service => <div><dt>{service.name}</dt><dd>{service.detail}</dd></div>)}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="products" class="studio-products" aria-labelledby="products-title">
+  <div class="story-wrap">
+    <div class="story-heading"><h2 id="products-title">我们做的产品</h2><p>从工作桌面到课堂，每款工具都有自己的入口。</p></div>
+    <div class="product-directory">
+      {works.map(work => <article class="product-entry">
+        <img src={work.mark} alt="" width="48" height="48" loading="lazy" />
+        <div>
+          <p>{work.label}</p>
+          <h3>{work.name}</h3>
+          <p class="product-entry-detail">{work.detail}</p>
+          <div class="product-entry-links">
+            <a data-chapter={work.id} href={`/work/${work.id}/`}>查看作品 <ArrowRight size={15} aria-hidden="true" /></a>
+            <a href={work.href}>进入产品 <ArrowUpRight size={15} aria-hidden="true" /></a>
+          </div>
+        </div>
+      </article>)}
+    </div>
+  </div>
+</section>
+
+<section id="fluxion" class="studio-fluxion" aria-labelledby="fluxion-title">
+  <div class="story-wrap fluxion-grid">
+    <div>
+      <p class="story-label">由 XMZF vAI 发起</p>
+      <h2 id="fluxion-title">Fluxion<span> 联盟</span></h2>
+      <p class="story-lead">Fluxion 由七间独立工作室组成。各团队继续经营自己的项目，也通过联盟交流开发经验、共享资源，并协作推广作品。</p>
+      <a class="story-link" href="https://fluxion.xmzf.space/">访问 Fluxion 官网 <ArrowUpRight size={17} aria-hidden="true" /></a>
+    </div>
+    <div class="fluxion-roster">
+      <h3>联盟成员</h3>
+      <ul>
+        {members.map(member => <li><a href={member.href}><span>{member.name}{member.label && <small>{member.label}</small>}</span><ArrowUpRight size={16} aria-hidden="true" /></a></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="partners" class="studio-partner" aria-labelledby="partner-title">
+  <div class="story-wrap partner-grid">
+    <div><p class="story-label">深度合作伙伴</p><h2 id="partner-title">热土工作室<span>RTStudio</span></h2></div>
+    <div><p class="story-lead">热土工作室是一支 IT 与科技团队，也是 XMZF vAI 的深度合作伙伴。我们同为 Fluxion 联盟成员。</p><a class="story-link" href="https://rtstu.com/">访问热土工作室 <ArrowUpRight size={17} aria-hidden="true" /></a></div>
+  </div>
+</section>
+
+<footer id="contact" class="studio-footer" aria-labelledby="contact-title">
+  <div class="story-wrap">
+    <div class="contact-top">
+      <div>
+        <p class="story-label">项目与合作</p>
+        <h2 id="contact-title">和我们聊聊<span>。</span></h2>
+        <p>产品反馈、项目合作和联盟联络，都可以写信给我们。</p>
+      </div>
+      <a class="contact-email" href="mailto:hi@xmzf.space">hi@xmzf.space <ArrowUpRight size={23} aria-hidden="true" /></a>
+    </div>
+    <nav class="story-social" aria-label="工作室社交媒体">
+      {socials.map(social => <a href={social.href}><span><strong>{social.name}</strong><small>{social.handle}</small></span><ArrowUpRight size={17} aria-hidden="true" /></a>)}
+    </nav>
+    <div class="story-footer-end"><a href="/" data-chapter="overview"><span class="studio-wordmark">XMZF <em>vAI</em></span></a><a href="https://github.com/xmzf">GitHub · xmzf <ArrowUpRight size={14} aria-hidden="true" /></a></div>
+  </div>
+</footer>

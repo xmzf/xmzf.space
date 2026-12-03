@@ -1,0 +1,17 @@
+---
+import { titles, type Chapter } from '../core/state';
+const { chapter, pageTitle } = Astro.props as { chapter: Chapter; pageTitle?: string };
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f2e8" />
+    <meta name="description" content="XMZF vAI 独立 AI 产品工作室。我们为桌面协作、编程、播客和学习做工具。" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {pageTitle ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+    <title>{pageTitle ?? titles[chapter]}</title>
+  </head>
+  <body><slot /></body>
+</html>

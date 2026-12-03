@@ -1,0 +1,10 @@
+---
+import Site from '../../layouts/Site.astro';
+import Workbench from '../../components/Workbench.astro';
+import { chapters, type Chapter } from '../../core/state';
+export function getStaticPaths() {
+  return chapters.filter((chapter) => chapter !== 'overview').map((chapter) => ({ params: { chapter } }));
+}
+const chapter = Astro.params.chapter as Chapter;
+---
+<Site chapter={chapter}><Workbench initial={chapter} /></Site>
