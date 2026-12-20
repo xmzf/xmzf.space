@@ -10,8 +10,9 @@ const services = [
   { name: '交互与动效', detail: '为操作设计清晰的反馈，为内容找到合适的节奏，从按钮的细微变化到可交互的三维场景。' },
   { name: '长期维护', detail: '网站上线后，我们可以继续协助更新内容、优化体验，并根据反馈开发新功能。' },
 ];
+const marks = ["xmzf.webp","rtstudio.webp","newyear.webp","laswl.webp","nexabox.webp","txstudio-v2.webp","xslg.png"];
 const members = [
-  { name: 'XMZF vAI', href: '#studio', label: '发起工作室' },
+  { name: 'XMZF vAI', href: '#studio' },
   { name: '热土工作室', href: 'https://rtstu.com/' },
   { name: '新启年工作室', href: 'https://newera2625.top/' },
   { name: 'LaswI 工作室', href: 'https://laswi.com.cn/' },
@@ -60,46 +61,55 @@ const socials = [
 </section>
 
 <section id="fluxion" aria-labelledby="alliance-title">
-  <div class="wrap network">
-    <div class="about-alliance reveal">
-      <div class="orbits" aria-hidden="true">
-        {members.map((_,i)=><span style={`--i:${i}`}><i></i></span>)}
-      </div>
-      <p class="eyebrow">独立工作室联盟</p>
+  <div class="alliance-scene">
+    <img class="sculpture" src="/fluxion.webp" loading="lazy" width="1942" height="809" alt="海面上的 Fluxion 金属雕塑概念图"/>
+    <div class="wrap reveal">
+      <p class="eyebrow"><img src="/alliance/mark.png" loading="lazy" alt="" width="29" height="29"/>独立工作室联盟</p>
       <h2 class="display" id="alliance-title">Fluxion</h2>
-      <p class="prose">XMZF vAI 发起的七家工作室联盟。每个团队独立运营，我们一起交流开发经验、共享资源，也把彼此的作品介绍给更多人。</p>
-      <a class="inline-link" href="https://fluxion.xmzf.space/">访问联盟官网<ExternalLink size={16}/></a>
-    </div>
-    <div class="fluxion-roster reveal">
-      <h3>联盟成员</h3>
-      <ul>{members.map(member => <li><a href={member.href}>{member.name}
-          {member.label ? <small>{member.label}</small> : <ExternalLink size={17}/>}
-        </a></li>)}</ul>
+      <p class="prose">Fluxion 由 XMZF vAI 发起，汇聚了七家独立工作室。我们交流开发经验，共享资源，把彼此的作品介绍给更多人。</p>
+      <a class="pill" href="https://fluxion.xmzf.space/">访问联盟官网<ExternalLink size={16}/></a>
     </div>
   </div>
-  <section id="partners" class="wrap partner reveal" aria-labelledby="partner-title">
-    <div>
-      <p class="eyebrow">深度合作伙伴</p>
-      <h2 id="partner-title">热土工作室 <em>RTStudio</em></h2>
-    </div>
-    <div>
-      <p>热土工作室是一支专注于 IT 与科技的团队，也是我们在 Fluxion 联盟中的长期合作伙伴。</p>
-      <a class="inline-link story-link" href="https://rtstu.com/">访问热土工作室<ExternalLink size={16}/></a>
-    </div>
-  </section>
+  <div class="wrap fluxion-roster">
+    <h3 class="eyebrow">联盟成员</h3>
+    <ul>{members.map((member,i) => <li class="reveal">
+      <a href={member.href} aria-label={member.name}>
+        <img src={'/alliance/'+marks[i]} loading="lazy" width="56" height="56" alt=""/>
+        <span>{member.name}</span>
+      </a>
+    </li>)}</ul>
+  </div>
 </section>
+
+<section id="partners" class="wrap partner" aria-labelledby="partner-title">
+  <div class="duet reveal" aria-hidden="true">
+    <svg viewBox="0 0 600 360" preserveAspectRatio="none" fill="none">
+      {Array.from({length:36},(_,i)=><path d={`M-10 ${90+i*6} C140 ${480-i*12} 420 ${-120+i*12} 610 ${270-i*6}`} />)}
+    </svg>
+    <span class="symbol"></span><span>×</span>
+    <img src="/alliance/rtstudio.webp" loading="lazy" width="110" height="110" alt=""/>
+  </div>
+  <div class="reveal">
+    <p class="eyebrow">深度合作伙伴</p>
+    <h2 id="partner-title">热土工作室 <em>RTStudio</em></h2>
+    <p class="prose">热土工作室是一支专注于 IT 与科技的团队。我们同为 Fluxion 成员，也是长期合作伙伴。</p>
+    <a class="inline-link story-link" href="https://rtstu.com/">访问热土工作室<ExternalLink size={16}/></a>
+  </div>
+</section>
+
 <footer id="contact">
+  <img class="tide" src="/tide.webp" width="1983" height="793" loading="lazy" alt=""/>
   <div class="wrap">
-    <div class="reveal">
+    <div class="correspondence reveal">
       <p class="eyebrow">联系工作室</p>
-      <p class="prose">有产品反馈、合作想法或联盟相关的问题，欢迎写信。</p>
       <div class="mail">
         <a class="contact-email" href="mailto:hi@xmzf.space">hi<em>@</em>xmzf.space</a>
-        <button id="copy" class="enhanced" title="复制邮箱" aria-label="复制邮箱地址"><Copy/><span role="status"></span></button>
+        <button id="copy" class="circle enhanced" title="复制邮箱" aria-label="复制邮箱地址"><Copy/><span role="status"></span></button>
       </div>
+      <p>产品反馈、项目合作或联盟联络，欢迎来信。</p>
     </div>
     <nav class="story-social" aria-label="工作室社交媒体">
-      {socials.map(s=><a href={s.href}><strong>{s.name}</strong><small>{s.handle}</small><ExternalLink size={16}/></a>)}
+      {socials.map(s=><a href={s.href} title={s.handle}>{s.name}<ExternalLink size={15}/></a>)}
     </nav>
     <div class="colophon">
       <a href="/" data-chapter="overview"><Wordmark/></a>

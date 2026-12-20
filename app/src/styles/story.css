@@ -35,45 +35,6 @@ summary::-webkit-details-marker { display: none }
 summary svg { transition: transform .5s var(--ease) }
 .capabilities details[open] svg { transform: rotate(135deg) }
 .capabilities p { line-height: 1.9; margin: 0 0 22px; animation: rise .55s var(--ease) }
-#fluxion { background: #0b1722; color: #f2f6ff; position: relative; isolation: isolate; overflow: hidden; --hair: 1px solid #dbeaf135 }
-#fluxion:before { content: ""; position: absolute; inset: 0; background: linear-gradient(#091926ef,#0b1c2bf0 40%,#091624bd), url('/coast.webp') center / 100% 100%; z-index: -2 }
-.network, .partner { display: grid; grid-template-columns: 1fr 40%; gap: 10%; align-items: center }
-.network { padding-block: var(--gap); position: relative }
-.about-alliance { position: relative; isolation: isolate }
-#fluxion .prose, .partner p:not(.eyebrow) { max-width: 27em; color: #d8e2ed; line-height: 1.95; text-align: left }
-#fluxion .inline-link { margin-top: 28px; gap: 12px }
-.orbits { position: absolute; top: 53%; left: 36%; width: min(49vw,885px); translate: -50% -50%; aspect-ratio: 1; z-index: -1; pointer-events: none; mask-image: radial-gradient(ellipse 47% 32% at 36% 51%, #0002, #000) }
-.orbits span { position: absolute; inset: 0; border: 1px solid #b0d4ff44; border-radius: 100%; transform: rotate(calc(var(--i)*15deg - 78deg)) scaleY(.62) }
-.orbits i { display: block; position: absolute; inset: 0; rotate: calc(var(--i)*51deg); animation: orbit calc(22s + var(--i)*3s) linear infinite }
-.orbits i:before { position: absolute; display: block; content: ""; top: -3px; left: 50%; width: 6px; height: 6px; border-radius: 50%; background: white; box-shadow: 0 0 12px 2px lightblue }
-@keyframes orbit { to { transform: rotate(360deg) } }
-.fluxion-roster ul { list-style: none; padding: 0 }
-.fluxion-roster h3 { color: #bdcbd9; font-size: .9rem; letter-spacing: .08em; margin-bottom: 20px; font-weight: 400 }
-.fluxion-roster a { justify-content: space-between; border-top: var(--hair); padding: 17px 0; font-size: clamp(1rem,1.35vw,1.32rem); transition: padding .5s var(--ease) }
-.fluxion-roster li:last-child { border-bottom: var(--hair) }
-.fluxion-roster a:hover { padding-inline: 10px }
-.fluxion-roster small { color: #c6d5e4; font-size: .83rem }
-.partner { border-top: var(--hair); padding-block: calc(var(--gap)*.7); position: relative }
-.partner h2 { font-size: clamp(2rem,3.5vw,4rem); font-weight: 500; letter-spacing: -.05em; margin: 18px 0 0 }
-.partner em { color: #cadbec; letter-spacing: -.02em }
-footer { padding: var(--gap) 0 32px }
-footer .prose { margin: 18px 0 0 }
-.mail { gap: 4vw; margin: 30px 0 calc(.75*var(--gap)) }
-.contact-email { font-size: min(11.4vw,12rem); line-height: 1.12; letter-spacing: -.066em; font-weight: 500; transition: color .4s }
-.contact-email:hover { color: #405e76 }
-.contact-email em { margin-inline: .04em }
-#copy { border-radius: 50%; border: var(--hair); position: relative; width: clamp(46px,6vw,86px); aspect-ratio: 1; display: grid; place-items: center; transition: background .3s }
-#copy svg { width: 37%; height: 37% }
-#copy:hover { background: #e0e7ef }
-#copy span { position: absolute; top: 112%; white-space: nowrap; font-size: .85rem; right: 0 }
-.story-social { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px }
-.story-social a { display: grid; grid-template-columns: 1fr 26px; gap: 4px; border-top: var(--hair); padding-block: 22px }
-.story-social svg { grid-area: 1/2; transition: transform .45s var(--ease) }
-.story-social a:hover svg { transform: translate(3px,-3px) }
-.story-social strong { font-size: clamp(1.1rem,1.6vw,1.7rem); font-weight: 520; letter-spacing: -.035em }
-.story-social small { color: var(--muted); font-size: .9rem }
-.colophon { margin-top: 60px; border-top: var(--hair); padding-top: 28px; justify-content: space-between; font-size: .9rem }
-.colophon a { gap: 6px }
 @media (max-width: 960px) {
   .work-row { width: calc(100% - 44px) }
   .external { margin-left: 0 }
@@ -96,18 +57,82 @@ footer .prose { margin: 18px 0 0 }
   .project-info span { font-size: .94rem; text-wrap: pretty }
   .see { width: fit-content; margin-top: 3px; font-size: .87rem }
   .external { position: absolute; bottom: 28px; left: 116px }
-  .studio, .network, .partner { display: flex; flex-direction: column; align-items: stretch; gap: 38px }
+  .studio { display: flex; flex-direction: column; align-items: stretch; gap: 38px }
   .studio-photo { height: min(85vw,410px) }
   .studio .display { font-size: clamp(3.4rem,14vw,5.5rem) }
-  .orbits { width: 102vw; left: 54% }
-  .partner { gap: 12px }
-  .partner h2 { font-size: clamp(1.68rem,7.5vw,2.5rem) }
-  #fluxion .inline-link { margin-top: 16px }
-  .story-social { grid-template-columns: repeat(2,1fr); gap: 6px 20px }
-  .story-social a { padding-block: 14px; grid-template-columns: 1fr 18px }
-  .story-social small { font-size: .8rem }
-  .colophon { margin-top: 40px; flex-wrap: wrap; gap: 22px; font-size: .84rem }
-  .colophon a:nth-child(2) { order: 3; width: 100% }
-  .mail { gap: 3vw }
-  .contact-email { font-size: 11vw }
+}
+
+/* The shoreline spans the viewport, while copy keeps the studio's left margin. */
+.alliance-scene, #contact { position:relative; isolation:isolate; overflow:hidden }
+.alliance-scene { display:grid; align-items:center; min-height:42vw; padding-block:5vw; background:#eef1f6 }
+.sculpture,.tide { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1 }
+.sculpture { object-position:69% center }
+.alliance-scene .display { margin:.12em 0 .19em -.045em; font-size:clamp(5rem,10.5vw,13rem) }
+.alliance-scene .prose { max-width:min(25em,44vw); color:#283743 }
+.alliance-scene .pill { margin-top:30px }
+.fluxion-roster { padding-block:clamp(48px,5.5vw,92px) }
+.fluxion-roster ul { display:grid; grid-template-columns:repeat(7,1fr); margin-top:38px; padding:0; list-style:none }
+.fluxion-roster a { display:flex; flex-direction:column; align-items:center; gap:15px; font-size:clamp(.875rem,1.05vw,1.125rem); font-weight:500; text-align:center }
+.fluxion-roster img { object-fit:contain; border-radius:23%; mix-blend-mode:multiply; transition:transform .55s var(--ease) }
+.fluxion-roster a:is(:hover,:focus-visible) img { transform:translateY(-7px) scale(1.1) }
+.partner { display:grid; grid-template-columns:47% 1fr; gap:8%; border-top:var(--hair); padding-block:clamp(60px,7vw,128px); align-items:center }
+.duet { position:relative; display:flex; align-items:center; justify-content:center; gap:7%; background:linear-gradient(145deg,#dee8f1,#f0f4f8 55%,#d5e2ef); aspect-ratio:1.8; overflow:hidden }
+.duet svg { position:absolute; inset:0; width:100%; height:100%; stroke:#42678c66; stroke-width:.65; mask-image:linear-gradient(90deg,black,transparent 40%,transparent 60%,black) }
+.duet .symbol { width:15% }
+.duet img { width:18%; height:auto; mix-blend-mode:multiply }
+.duet span:nth-child(3) { font-size:clamp(2rem,3vw,4rem); font-weight:200; color:#586c7f }
+.partner h2 { margin:22px 0 16px; font-size:clamp(1.8rem,3.5vw,4rem); font-weight:500; letter-spacing:-.05em; line-height:1.3 }
+.partner em { margin-left:.12em; color:#4d657c }
+.story-link { gap:12px; margin-top:20px }
+#contact { background:#05111f; color:white; padding:var(--gap) 0 max(28px,env(safe-area-inset-bottom)) }
+.tide { opacity:.86; object-position:64% top }
+.correspondence { padding:1.5vw 0 8vw }
+.mail,.colophon,.story-social,.story-social a,.colophon a { display:flex; align-items:center }
+.mail { gap:3vw; margin:24px 0 }
+.contact-email { font-size:min(9.6vw,10rem); line-height:1.1; letter-spacing:-.062em; font-weight:450 }
+.contact-email em { margin:0 .05em }
+#copy { position:relative; width:clamp(44px,5vw,74px); height:auto; aspect-ratio:1 }
+#copy svg { width:38%; height:38% }
+#copy span { position:absolute; top:115%; right:0; font-size:.85rem; white-space:nowrap; color:white }
+.story-social { gap:clamp(28px,4vw,75px); margin-bottom:24px }
+.story-social a,.colophon a { gap:10px; padding-block:10px }
+.story-social svg { transition:transform .4s var(--ease) }
+.story-social a:hover svg { transform:translate(3px,-3px) }
+.colophon { border-top:1px solid #ffffff59; padding-top:22px; justify-content:space-between; font-size:.94rem }
+@media (prefers-reduced-motion:no-preference) {
+  .alliance-scene:has(.pending) .sculpture { transform:scale(1.055) }
+  .sculpture { transition:transform 1.7s var(--ease) }
+  .duet svg { animation:sea-lines 12s ease-in-out infinite alternate }
+  @keyframes sea-lines { from {transform:scaleY(.72) translateY(7%)} to {transform:scaleY(1.36) translateY(-6%)} }
+  @supports (animation-timeline:view()) {
+    .tide { animation:dusk linear both; animation-timeline:view(); animation-range:entry 0% entry 100% }
+    @keyframes dusk { from { transform:scale(1.14) } to { transform:scale(1) } }
+  }
+}
+@media(max-width:1050px){
+  .fluxion-roster ul {grid-template-columns:repeat(4,1fr);row-gap:36px}
+  .partner {gap:5%}
+  .duet {aspect-ratio:1.42}
+}
+@media(max-width:760px){
+  .alliance-scene { padding:54px 0 min(76vw,425px); text-align:center }
+  .sculpture { top:auto; height:min(82vw,460px); object-position:91% center; mask-image:linear-gradient(transparent,black 16%) }
+  .alliance-scene .eyebrow { justify-content:center }
+  .alliance-scene .display { font-size:min(21vw,7rem) }
+  .alliance-scene .prose { max-width:25em; margin:auto; text-wrap:balance }
+  .alliance-scene .pill { margin-top:20px }
+  .fluxion-roster ul {grid-template-columns:repeat(2,1fr); gap:26px 8px;margin-top:30px}
+  .fluxion-roster a {flex-direction:row; text-align:left; gap:10px; line-height:1.4}
+  .fluxion-roster img {width:36px;height:36px;flex:none}
+  .partner {grid-template-columns:100%;gap:32px}
+  .duet {aspect-ratio:1.65}
+  .partner h2 {font-size:clamp(1.65rem,7.35vw,3rem)}
+  .correspondence { padding-bottom:54px }
+  .correspondence>p:last-child {font-size:.92rem}
+  .mail {gap:3vw}
+  .contact-email {font-size:10.7vw}
+  .story-social {display:grid; grid-template-columns:1fr 1fr;gap:6px 18px}
+  .story-social a {justify-content:space-between}
+  .colophon {flex-wrap:wrap;gap:12px;font-size:.88rem}
+  .colophon a:nth-child(2) {order:3;width:100%}
 }
