@@ -1,0 +1,76 @@
+import { works } from '../products/catalog';
+import { titles, type Chapter } from './state';
+
+export function pageSeo(chapter: Chapter, site: string | URL) {
+  const home = new URL('/', site).href;
+  const work = works.find((item) => item.id === chapter);
+  const canonical = new URL(work ? `/work/${work.id}/` : '/', home).href;
+  const title = titles[chapter];
+  const description = work
+    ? `${work.name} 是 XMZF vAI 的${work.label}。${work.summary}${work.detail}`
+    : 'XMZF vAI 是独立 AI 产品工作室，开发 ClerkBox 本地 AI 工作台、Joule 编程订阅、PodForge 播客制作工具与 vAI Learn 学习辅导工具，也提供网站、品牌与交互设计服务。';
+  const image = new URL(work ? `/${work.id}.webp` : '/coast.webp', home).href;
+  const organization = {
+    '@type': 'Organization',
+    '@id': `${home}#organization`,
+    name: 'XMZF vAI',
+    url: home,
+    logo: new URL('/alliance/xmzf.webp', home).href,
+    contactPoint: { '@type': 'ContactPoint', contactType: 'general inquiries', email: 'hi@xmzf.space' },
+    sameAs: ['https://github.com/XMZF-vAI', 'https://x.com/xmzfstudio', 'https://www.youtube.com/@XMZFstudio'],
+  };
+  const website = {
+    '@type': 'WebSite',
+    '@id': `${home}#website`,
+    name: 'XMZF vAI',
+    url: home,
+    inLanguage: 'zh-CN',
+    publisher: { '@id': organization['@id'] },
+  };
+  const product = work && {
+    '@id': `${work.href}#${work.id === 'clerkbox' ? 'software' : 'product'}`,
+    '@type': 'Thing',
+    name: work.name,
+    url: work.href,
+    description: work.summary,
+  };
+  const page = {
+    '@type': 'WebPage',
+    '@id': `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: 'zh-CN',
+    isPartOf: { '@id': website['@id'] },
+    mainEntity: { '@id': product?.['@id'] ?? organization['@id'] },
+  };
+
+  const entities = [organization, website, page];
+  const structuredData = (product ? [...entities, product] : entities)
+    .map((entity) => ({ '@context': 'https://schema.org', ...entity }));
+
+  return {
+    canonical,
+    title,
+    description,
+    openGraph: {
+      'og:type': 'website',
+      'og:site_name': 'XMZF vAI',
+      'og:locale': 'zh_CN',
+      'og:url': canonical,
+      'og:title': title,
+      'og:description': description,
+      'og:image': image,
+      'og:image:alt': work ? `${work.name} 的三维概念图` : 'XMZF vAI 主站的海岸场景',
+      'og:image:width': work ? '1000' : '1672',
+      'og:image:height': work ? '1000' : '941',
+    },
+    twitter: {
+      'twitter:card': 'summary_large_image',
+      'twitter:title': title,
+      'twitter:description': description,
+      'twitter:image': image,
+    },
+    jsonLd: JSON.stringify(structuredData).replaceAll('<', '\\u003c'),
+  };
+}

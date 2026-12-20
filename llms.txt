@@ -1,0 +1,21 @@
+# XMZF vAI
+
+> XMZF vAI 是独立 AI 产品工作室，开发桌面协作、编程、播客和学习工具，也提供网站设计与开发、品牌视觉及交互动效服务。XMZF Studio 与 vAI 的作品汇集在此站。
+
+## 工作室
+
+- [XMZF vAI 官网](https://xmzf.space/): 工作室介绍、产品目录、合作伙伴和联系方式。
+- [Fluxion 联盟](https://xmzf.space/#fluxion): XMZF vAI 发起的独立工作室联盟及其成员。
+- [联系工作室](https://xmzf.space/#contact): 产品反馈、项目合作与联盟联络。
+
+## 产品
+
+- [ClerkBox](https://xmzf.space/work/clerkbox/): 本地 AI 桌面工作台，展示 AI 助手如何分工核对资料、汇总结果。
+- [Joule](https://xmzf.space/work/joule/): AI 编程订阅，提供月费和按量付费的用量对比。
+- [PodForge](https://xmzf.space/work/podforge/): 从选题、双人文稿到语音合成的播客制作工具。
+- [vAI Learn](https://xmzf.space/work/learn/): 使用题图或文字输入，结合公式、图解和分步讲解的学习辅导工具。
+
+## 官方资源
+
+- [ClerkBox 官网](https://clerkbox.xmzf.space/): 产品说明、工作台演示与官方安装包入口。
+- [XMZF vAI GitHub](https://github.com/XMZF-vAI): 工作室公开维护的项目与源码。

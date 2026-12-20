@@ -1,4 +1,5 @@
-import { chapters, chapterForPath, titles, type Chapter } from './state';
+import { chapters, chapterForPath, type Chapter } from './state';
+import { pageSeo } from './seo';
 import { connectLab } from './lab';
 import { connectSound } from './sound';
 
@@ -15,6 +16,7 @@ let current = chapterForPath(location.pathname);
 let reduced = systemMotion.matches;
 let scene: ReturnType<(typeof import('../scene/atlas'))['createAtlas']> | undefined;
 const get = (selector: string) => document.querySelector<HTMLElement>(selector)!;
+const canonical = document.querySelector<HTMLLinkElement>('link[rel=canonical]')!;
 const panels = document.querySelectorAll<HTMLElement>('[data-panel]');
 const intros = document.querySelectorAll<HTMLElement>('[data-intro]');
 const backdrop = get('.vista');
@@ -49,6 +51,19 @@ function setMotion(still: boolean) {
   position();
   scene?.update(current, still);
 }
+function updateHead(chapter: Chapter) {
+  const seo = pageSeo(chapter, canonical.href);
+  document.title = seo.title;
+  canonical.href = seo.canonical;
+  for (const [name, value] of Object.entries({ description: seo.description, ...seo.twitter })) {
+    document.querySelector(`meta[name="${name}"]`)?.setAttribute('content', value);
+  }
+  for (const [property, value] of Object.entries(seo.openGraph)) {
+    document.querySelector(`meta[property="${property}"]`)?.setAttribute('content', value);
+  }
+  const jsonLd = document.querySelector('script[type="application/ld+json"]');
+  if (jsonLd) jsonLd.textContent = seo.jsonLd;
+}
 function select(chapter: Chapter) {
   if (current !== chapter) {
     current = chapter;
@@ -56,15 +71,12 @@ function select(chapter: Chapter) {
     details.hidden = chapter === 'overview';
     panels.forEach((panel) => (panel.hidden = panel.dataset.panel !== chapter));
     intros.forEach((intro) => (intro.hidden = intro.dataset.intro !== chapter));
-    document.title = titles[chapter];
+    updateHead(chapter);
     poster.src = '/' + chapter + '.webp';
     const index = chapters.indexOf(chapter);
     byId('number').textContent = '0' + (index + 1);
     get('.track').style.setProperty('--slide', String(index));
     get('.scroll-cue').setAttribute('href', chapter === 'overview' ? '#works' : '#details');
-    document
-      .querySelector('link[rel=canonical]')
-      ?.setAttribute('href', 'https://xmzf.space' + location.pathname);
     scene?.update(chapter, reduced);
   }
   for (const a of links) {

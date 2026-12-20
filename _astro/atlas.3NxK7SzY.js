@@ -1,4 +1,4 @@
-import{c as At}from"./Workbench.astro_astro_type_script_index_0_lang.BY9_M2MV.js";/**
+import{c as At}from"./Workbench.astro_astro_type_script_index_0_lang.DJoEOkfR.js";/**
  * @license
  * Copyright 2010-2026 Three.js Authors
  * SPDX-License-Identifier: MIT
