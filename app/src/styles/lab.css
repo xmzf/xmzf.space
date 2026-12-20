@@ -1,0 +1,82 @@
+#details { background: white; padding: clamp(54px,7vw,118px) 0 }
+.lab-top,.lab,.instrument h3,.readout,.cost,.lab summary,.usage,.plot label { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.lab-top { border-bottom: var(--hair); padding-bottom: 24px; flex-wrap: wrap }
+.lab-top .eyebrow { text-transform: none; font-size: 1rem; letter-spacing: .025em }
+.lab { margin-top: clamp(40px,5vw,84px); animation: rise .8s var(--ease); gap: 7% }
+.lab-copy { width: 41%; min-width: 0 }
+.lab h2 { font-size: clamp(2rem,3.9vw,4rem); font-weight: 550; letter-spacing: -.055em; line-height: 1.35; margin-bottom: 18px }
+.lab-copy p { color: var(--muted); line-height: 1.9; text-wrap: pretty }
+.lab summary { font-size: .95rem; padding-block: 16px; border-top: var(--hair); margin-top: 22px }
+.lab details[open] svg { transform: rotate(180deg) }
+.lab details p { font-size: .9rem }
+.lab pre { overflow: auto; margin: 0; padding: 18px; border-radius: 12px; background: var(--paper); font-size: .86rem }
+.switch { margin: 28px 0; padding: 5px; display: flex; align-items: center; width: fit-content; border-radius: 32px; background: #eef2f5 }
+.switch button { min-width: 80px; min-height: 42px; padding: 0 18px; border-radius: 30px; font-size: .95rem; transition: color .25s, background .25s }
+.switch button[aria-pressed=true] { background: var(--ink); color: white }
+.metrics b { font-size: 1.3rem; color: var(--ink) }
+.instrument { position: relative; width: 52%; border-radius: 22px; background: linear-gradient(135deg,#eff4f8,#dae5ef); padding: clamp(25px,3.8vw,64px); color: #192d42 }
+.instrument h3 { justify-content: flex-start; font-size: 1.12rem; font-weight: 550 }
+.instrument h3 svg { width: 21px }
+.readout { font-size: .95rem; border-top: var(--hair); margin-top: 28px; padding-top: 22px; flex-wrap: wrap }
+.readout b { font-size: 1.12rem; font-weight: 550 }
+.flow-map { position: relative; height: clamp(208px,18vw,302px); margin-top: 24px }
+.flow-map svg { position: absolute; inset: 0; height: 100%; width: 100%; stroke: #52789a; stroke-width: 1.2px }
+.flow-map path { stroke-dasharray: 4 3; animation: path 3s linear infinite }
+@keyframes path { to { stroke-dashoffset: -35 } }
+[data-mode=serial] .parallel, [data-mode=parallel] .serial { display: none }
+.flow-map button { position: absolute; top: 21.11%; width: 29%; max-width: 135px; padding: 15px 0; translate: -50% -50%; background: white; border: 1px solid #cbd7e2; border-radius: 12px; transition: .5s var(--ease) }
+.flow-map button:nth-of-type(1) { left: 16.666% }
+.flow-map button:nth-of-type(2) { left: 50% }
+.flow-map button:nth-of-type(3) { left: 83.333% }
+.flow-map button:last-child { left: 50%; top: 81% }
+.flow-map button[aria-pressed=true] { background: #183651; color: white; box-shadow: 0 8px 22px #0c233931 }
+.flow-map button:hover { transform: translateY(-3px) }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 26px 0 18px }
+.lab label { font-size: .95rem; font-weight: 500 }
+.choices span { display: block; position: relative; margin-top: 7px }
+.choices svg { position: absolute; right: 11px; top: calc(50% - 8px); pointer-events: none }
+.choices label { min-width: 0 }
+.choices select, textarea { appearance: none; width: 100%; background: white; border: var(--hair); padding: 12px 33px 12px 12px; border-radius: 10px; font-size: 1rem; cursor: pointer }
+textarea { display: block; margin: 6px 0 12px; resize: vertical; cursor: text; padding-right: 12px }
+input[type=range] { width: 100%; margin: 0; height: 38px; padding: 0; accent-color: #1b4567; cursor: pointer }
+.cost { align-items: baseline; margin-top: 24px }
+.cost strong,.lesson strong { font-size: clamp(1.7rem,3.3vw,3.8rem); font-weight: 510; letter-spacing: -.055em }
+.bar { background: #c2d1dd; height: 10px; border-radius: 10px; overflow: hidden }
+.bar i { background: #73889e; display: block; height: 100%; transform-origin: left; transition: transform .6s var(--ease); border-radius: inherit }
+#ratio { background: #173854; transform: scaleX(.27) }
+#reset-draft { gap: 9px }
+#timeline { display: flex; margin: 28px 0; height: 44px; align-items: center }
+#timeline i { height: 60%; background: repeating-linear-gradient(to right,#184872 0 3px,transparent 3px 6px); transition: flex .3s,height .3s }
+#timeline [data-speaker=B] { background: repeating-linear-gradient(to right,#837197 0 3px,transparent 3px 6px) }
+#timeline .chosen { height: 100% }
+#draft { display: grid; gap: 6px }
+#draft button { display: grid; grid-template-columns: 22px 1fr 32px; text-align: left; gap: 8px; align-items: center; font-size: .96rem; padding: 10px 12px; border-radius: 10px; transition: background .32s }
+#draft span { overflow-wrap: anywhere }
+#draft [aria-pressed=true] { background: white }
+#draft small { text-align: right }
+#draft [data-speaker=B] b { color: #754a89 }
+.lesson strong { font-size: clamp(1.6rem,2.6vw,2.7rem); letter-spacing: -.02em }
+.lesson { animation: rise .5s var(--ease) }
+.lesson p { margin-top: 12px }
+.plot>svg { width: 100%; margin: 20px 0; stroke-width: 1 }
+.plot .axis,.plot .vertex { transition: opacity .35s }
+.plot[data-step="0"] .axis, .plot:not([data-step="2"]) .vertex { opacity: 0 }
+.plot[data-step="2"] #probe { fill: #e14f1e }
+@media (max-width: 995px) {
+  .lab { gap: 4% }
+  .lab-copy { width: 46% }
+  .instrument { width: 50% }
+  .choices { grid-template-columns: 1fr }
+  .switch button { font-size: .88rem; padding: 0 10px }
+}
+@media (max-width: 760px) {
+  .lab { flex-direction: column; gap: 32px }
+  .lab-copy, .instrument { width: 100% }
+  .lab-top .eyebrow { font-size: .9rem }
+  .lab-top .inline-link { font-size: .87rem }
+  .instrument { padding: 22px 18px }
+  .flow-map button { font-size: .94rem }
+  .switch button { min-width: 72px; padding: 0 9px }
+  .readout b { font-size: 1rem }
+  #draft button { padding-inline: 7px; font-size: .91rem }
+}

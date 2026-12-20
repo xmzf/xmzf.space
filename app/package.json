@@ -11,10 +11,13 @@
     "build": "astro build",
     "preview": "astro preview --host 127.0.0.1",
     "check": "astro check",
-    "test": "tsx --test tests/*.test.ts",
-    "test:browser": "node scripts/browser-check.mjs"
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:browser": "node scripts/browser-check.mjs",
+    "posters": "node scripts/posters.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@lucide/astro": "1.87.0",
     "astro": "^5.18.2",
     "three": "^0.187.0"
@@ -23,7 +26,9 @@
     "@astrojs/check": "^0.9.4",
     "@types/node": "^24.19.4",
     "@types/three": "latest",
+    "esbuild": "^0.27.7",
     "playwright": "^1.56.0",
+    "sharp": "^0.34.5",
     "tsx": "^4.20.0",
     "typescript": "~5.9.3"
   }

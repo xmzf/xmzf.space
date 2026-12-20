@@ -1,0 +1,123 @@
+---
+import { ChevronDown, GitBranch, ReceiptText, AudioLines, ChartSpline, RotateCcw } from '@lucide/astro';
+import type { Chapter } from '../core/state';
+import { demoDefaults, estimateBill, getWorkflow, models, snapshotDate } from '../products';
+import { works } from '../products/catalog';
+import '../styles/lab.css';
+const {initial} = Astro.props as {initial:Chapter};
+const flow = getWorkflow('serial');
+const bill = estimateBill(demoDefaults.modelId,demoDefaults.millions,demoDefaults.pace,demoDefaults.fx);
+const script = [
+  ['A','为什么海浪能让人放松？','0.5'],
+  ['B','也许是因为它有节奏，却又从不完全重复。','1'],
+  ['A','像在听一段没有结尾的即兴演奏。','0.5'],
+  ['B','我们安静一会儿，听听下一阵浪声。','1.5'],
+];
+const explanation = [
+  ['观察原式','y = x² − 4x + 3','一次项系数是 −4。取它的一半 −2，再平方，得到 4。'],
+  ['配成平方','y = (x − 2)² − 1','先加 4 再减 4，前三项凑成完全平方，剩下 3 − 4 = −1。'],
+  ['找到最低点','(2, −1)','平方项总是大于或等于 0。当 x = 2 时，它等于 0，所以函数最小值是 −1。'],
+];
+---
+<section id="details" data-chapter={initial} hidden={initial==='overview'} aria-label="产品演示">
+  <div class="wrap">
+    {works.map(work=><div class="lab-top" data-panel={work.id} hidden={initial!==work.id}>
+      <div class="eyebrow"><img src={work.mark} alt="" width="28" height="28"/>{work.name} · 互动演示</div>
+      <a class="inline-link" href={work.href}>打开 {work.name} 官网</a>
+    </div>)}
+    <div class="lab" data-panel="clerkbox" hidden={initial!=='clerkbox'}>
+      <div class="lab-copy">
+        <h2>让助手分工</h2>
+        <p>发布前有三项资料要核对。试着把它们改成并行任务，看看汇总前可以同时做几件事。</p>
+        <div class="switch" role="group" aria-label="工作流编排方式">
+          <button data-mode="serial" aria-pressed="true">串行</button>
+          <button data-mode="parallel" aria-pressed="false">并行</button>
+        </div>
+        <p class="metrics" aria-live="polite">共 <b id="flow-count">{flow.steps.length}</b> 个步骤，最大并行度 <b id="flow-lanes">{flow.lanes}</b></p>
+        <details><summary>查看工作流脚本<ChevronDown size={16}/></summary><pre><code id="flow-script">{flow.script}</code></pre></details>
+      </div>
+      <div id="studio-desk" class="instrument" data-mode="serial">
+        <h3><GitBranch/>发布资料核对</h3>
+        <div class="flow-map" role="group" aria-label="选择工作流步骤">
+          <svg viewBox="0 0 300 180" preserveAspectRatio="none" aria-hidden="true" fill="none">
+            <path class="serial" d="M50 38H250 V84 Q250 90 244 90 H156 Q150 90 150 96 V146"/>
+            <path class="parallel" d="M50 38 V86 Q50 94 58 94H242 Q250 94 250 86V38 M150 38V146"/>
+          </svg>
+          {flow.steps.map((name,i)=><button data-desk-step={i} aria-pressed={i===0?'true':'false'}>{name}</button>)}
+        </div>
+        <div class="readout" aria-live="polite"><b id="flow-selected">{flow.steps[0]}</b><span id="flow-instruction">{flow.instructions[0]}</span></div>
+      </div>
+    </div>
+    <div class="lab" data-panel="joule" hidden={initial!=='joule'}>
+      <div class="lab-copy">
+        <h2>每月要花多少？</h2>
+        <p>选择常用模型和用量，比较订阅与按量付费的费用。</p>
+        <div class="choices">
+          <label>常用模型<span><select id="bill-model">{models.map(m=><option value={m.id} selected={m.id===demoDefaults.modelId}>{m.label}</option>)}</select><ChevronDown size={16}/></span></label>
+          <label>使用频率<span><select id="bill-pace"><option value="even">全月均匀使用</option><option value="week">集中在一周</option><option value="burst">集中在五小时</option></select><ChevronDown size={16}/></span></label>
+        </div>
+        <label class="usage" for="bill-volume">月用量 <output id="bill-volume-out" for="bill-volume">{demoDefaults.millions} 百万 Token</output></label>
+        <input type="range" id="bill-volume" min="1" max="100" value={demoDefaults.millions}/>
+        <details><summary>估算依据<ChevronDown size={16}/></summary>
+          <p id="bill-detail">{bill.detail}</p>
+          <p>以每次 2 万输入（1.8 万缓存）与 2 千输出估算。示例汇率 $1 = ¥7.00。费率快照 {snapshotDate}，价格和手续费以商城结算为准。</p>
+        </details>
+      </div>
+      <div class="instrument receipt" aria-live="polite">
+        <h3><ReceiptText/>月费对比</h3>
+        <div class="cost"><span>按量付费</span><strong id="bill-list">¥{bill.listCNY.toFixed(2)}</strong></div>
+        <div class="bar"><i></i></div>
+        <div class="cost"><span id="bill-plan">Joule {bill.plan?.label}</span><strong id="bill-price">¥{bill.plan?.feeCNY}/月</strong></div>
+        <div class="bar"><i id="ratio"></i></div>
+        <div class="readout"><b id="bill-saving">预计每月节省 ¥{bill.savingCNY?.toFixed(2)}</b><span>估算</span></div>
+      </div>
+    </div>
+    <div class="lab" data-panel="podforge" hidden={initial!=='podforge'}>
+      <div class="lab-copy">
+        <h2>听见对话的节奏</h2>
+        <p>为《听海》改一段台词，调整主持人和停顿。时间轴会按字数估算每段的时长。</p>
+        <div class="choices">
+          <label>主持人<span><select id="speaker"><option>A</option><option>B</option></select><ChevronDown size={16}/></span></label>
+          <label>段后停顿<span><select id="silence">{[0,.5,1,1.5,2].map(n=><option value={n} selected={n===.5}>{n} 秒</option>)}</select><ChevronDown size={16}/></span></label>
+        </div>
+        <label>台词<textarea id="line" rows="3" maxlength="100">{script[0][1]}</textarea></label>
+        <button id="reset-draft" class="inline-link"><RotateCcw size={15}/>恢复示例</button>
+      </div>
+      <div class="instrument draft">
+        <h3><AudioLines/>听海 · 双人文稿</h3>
+        <div id="timeline" aria-hidden="true"></div>
+        <div id="draft">
+          {script.map(([who,line,pause],i)=><button data-pause={pause} aria-pressed={i===0?'true':'false'}><b>{who}</b><span>{line}</span><small>{pause}s</small></button>)}
+        </div>
+        <div class="readout"><b id="duration"></b><span>按 4 字 / 秒估算</span></div>
+      </div>
+    </div>
+    <div class="lab" data-panel="learn" hidden={initial!=='learn'}>
+      <div class="lab-copy">
+        <h2>找出最低点</h2>
+        <p>二次函数 y = x² − 4x + 3 的最小值是多少？</p>
+        <div class="switch" role="group" aria-label="解题步骤">
+          {explanation.map(([label],i)=><button data-lesson={i} aria-pressed={i===0?'true':'false'}>{label}</button>)}
+        </div>
+        <div aria-live="polite">
+          {explanation.map(([,formula,step],i)=><div class="lesson" hidden={i!==0}><strong>{formula}</strong><p>{step}</p></div>)}
+        </div>
+      </div>
+      <div class="instrument plot" data-step="0">
+        <h3><ChartSpline/>二次函数 · 图象</h3>
+        <svg viewBox="0 0 340 214" role="img" aria-label="抛物线穿过 (1,0) 和 (3,0)，顶点为 (2,−1)">
+          <defs><pattern id="grid" x="70" y="147" width="50" height="25" patternUnits="userSpaceOnUse"><path d="M0 25 V0 H50" stroke="#cad6df" fill="none"/></pattern></defs>
+          <rect width="340" height="214" fill="url(#grid)"/>
+          <path d="M0 147H340M70 0V214" stroke="#708091"/>
+          <g fill="#485e78" font-size="12"><text x="324" y="141">x</text><text x="80" y="13">y</text><text x="56" y="164">0</text><text x="166" y="139">2</text><text x="49" y="177">−1</text></g>
+          <path d="M40 3Q170 341 300 3" fill="none" stroke="#194c79" stroke-width="3"/>
+          <path class="axis" d="M170 0V206" stroke="#5180a9" stroke-dasharray="4 4"/>
+          <g class="vertex"><path d="M70 172H170" stroke="#ea5d22" stroke-dasharray="4 4"/><circle cx="170" cy="172" r="5" fill="#e14f1e"/><text x="182" y="191" fill="#a52d09" font-size="14">(2, −1)</text></g>
+          <circle id="probe" cx="120" cy="147" r="5" fill="#16456e"/>
+        </svg>
+        <label for="xval">移动图上的点<output id="coordinate" for="xval">(1, 0)</output></label>
+        <input type="range" min="-.5" max="4.5" step=".1" value="1" id="xval"/>
+      </div>
+    </div>
+  </div>
+</section>

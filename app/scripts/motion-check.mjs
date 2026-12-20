@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
 // Sample callbacks during the atlas transitions without the pixel-readback probe.
-const base = process.env.PREVIEW_URL || 'http://127.0.0.1:4321/';
+import { base, serveBuild } from './fixture.mjs';
 const chrome = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || (existsSync(chrome) ? chrome : undefined),
@@ -15,6 +15,7 @@ try {
   for (let pass = 1; pass <= 3; pass++) {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await context.newPage();
+    await serveBuild(page);
     await page.goto(base);
     await ready(page, 'overview');
     const payload = await page.evaluate(() => performance.getEntriesByType('resource')

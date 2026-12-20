@@ -1,26 +1,21 @@
 ---
 import Site from '../layouts/Site.astro';
-import '../styles/site.css';
+import Wordmark from '../components/Wordmark.astro';
 ---
 <Site chapter="overview" pageTitle="页面不存在 · XMZF vAI">
-  <main class="missing-page">
-    <p>XMZF <em>vAI</em></p>
-    <h1>页面不存在</h1>
-    <a href="/">返回工作室首页 →</a>
+  <main>
+    <a href="/"><Wordmark/></a>
+    <div>
+      <h1>4<em>0</em>4</h1>
+      <p>这个页面已经移动，或地址有误。</p>
+      <a class="pill" href="/">返回工作室</a>
+    </div>
   </main>
 </Site>
-
 <style>
-  .missing-page {
-    min-height: 100svh;
-    padding: clamp(24px, 8vw, 96px);
-    display: grid;
-    align-content: center;
-    justify-items: start;
-    background: #f6f2e8;
-    color: #211c31;
-  }
-  p { margin: 0; color: #5341a3; font-weight: 700; }
-  h1 { margin: 12px 0 24px; font-size: clamp(2.25rem, 7vw, 5rem); }
-  a { display: inline-flex; align-items: center; min-height: 44px; border-bottom: 1px solid; }
+  main { min-height: 100svh; background: #e0ebf5 url('/coast.webp') 70% center / cover; text-align: center; padding: 32px var(--edge) }
+  div { padding: 12svh 0 30svh; animation: rise 1s var(--ease) }
+  h1 { font-size: min(37vw,25svh); letter-spacing: -.07em; font-weight: 500; line-height: 1 }
+  p { margin: 16px 0 28px }
+  @media (prefers-reduced-motion:reduce) { div { animation:none } }
 </style>

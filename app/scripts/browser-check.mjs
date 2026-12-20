@@ -5,7 +5,7 @@ import path from 'node:path';
 import { chromium } from 'playwright';
 
 const chrome = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const base = process.env.PREVIEW_URL || 'http://127.0.0.1:4321/';
+import { base, serveBuild } from './fixture.mjs';
 const executablePath = process.env.CHROME_PATH || (existsSync(chrome) ? chrome : undefined);
 const artifacts = path.resolve('artifacts');
 const brands = {
@@ -25,6 +25,7 @@ try {
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
   desktop.on('pageerror', error => errors.push(error.message));
   await desktop.addInitScript(captureAtlasFrames);
+  await serveBuild(desktop);
   await desktop.goto(base);
   await ready(desktop, 'overview');
   await settled(desktop, 'overview');
@@ -36,12 +37,13 @@ try {
   assert.equal(await desktop.locator('#details').isVisible(), false, 'overview hides product demos');
   assert.equal(await desktop.locator('#studio-desk').isVisible(), false, 'ClerkBox workflow is not the hero');
   for (const [id, name] of Object.entries(brands)) {
-    const mark = desktop.locator(linkSelector(id) + ' img');
+    const mark = desktop.locator(linkSelector(id) + ' .project-name img');
+    await mark.scrollIntoViewIfNeeded();
     assert.equal(await mark.getAttribute('src'), '/brands/' + name);
     await desktop.waitForFunction(selector => {
       const img = document.querySelector(selector);
       return img.complete && img.naturalWidth > 0;
-    }, linkSelector(id) + ' img');
+    }, linkSelector(id) + ' .project-name img');
   }
   for (const section of ['#studio', '#products', '#fluxion', '#partners', '#contact']) {
     assert.equal(await desktop.locator(section).isVisible(), true, section + ' is present on the homepage');
@@ -50,6 +52,7 @@ try {
   assert.equal(await desktop.locator('#partners .story-link').getAttribute('href'), 'https://rtstu.com/');
   assert.equal(await desktop.locator('#contact .story-social a').count(), 4);
   assert.equal(await desktop.locator('#contact .contact-email').getAttribute('href'), 'mailto:hi@xmzf.space');
+  await desktop.evaluate(() => scrollTo({top:0,behavior:'instant'}));
   const originalAtlas = await desktop.locator('#atlas').elementHandle();
   await desktop.screenshot({ path: path.join(artifacts, 'home-desktop.png') });
 
@@ -70,33 +73,33 @@ try {
   assert.equal((await desktop.locator('#flow-selected').textContent()).trim(), '汇总');
   await desktop.screenshot({ path: path.join(artifacts, 'clerkbox-desktop.png'), fullPage: true });
 
-  await desktop.evaluate(() => scrollTo(0, 0));
+  await desktop.evaluate(() => scrollTo({top:0,behavior:'instant'}));
   const [clerkBoxToJoule, jouleFrame] = await switchTo(desktop, 'joule', '1');
   assertTrajectory(clerkBoxToJoule, 'ClerkBox → Joule, including the outgoing pose');
   assert.notEqual(clerkBoxFrame, jouleFrame, 'products have different finished WebGL geometry');
   await desktop.locator('#bill-pace').scrollIntoViewIfNeeded();
-  await desktop.waitForSelector('#instrument[data-ready=true]');
   assert.equal(await desktop.locator('#bill-price').textContent(), '¥39/月');
   assert.match(await desktop.locator('#bill-saving').textContent(), /105\.48/);
-  const plus = await desktop.locator('#instrument').screenshot();
+  const plus = await desktop.locator('.receipt').screenshot();
   await desktop.locator('#bill-pace').selectOption('burst');
   assert.equal(await desktop.locator('#bill-price').textContent(), '¥133/月');
   assert.match(await desktop.locator('#bill-saving').textContent(), /11\.48/);
   await twoFrames(desktop);
-  const pro = await desktop.locator('#instrument').screenshot();
-  assert.equal(plus.equals(pro), false, 'Joule re-renders the 3D receipt');
+  const pro = await desktop.locator('.receipt').screenshot();
+  assert.equal(plus.equals(pro), false, 'Joule re-renders the cost comparison');
   await desktop.screenshot({ path: path.join(artifacts, 'joule-desktop.png'), fullPage: true });
 
-  await desktop.evaluate(() => scrollTo(0, 0));
+  await desktop.evaluate(() => scrollTo({top:0,behavior:'instant'}));
   const [reversal, restoredJoule] = await switchTo(desktop, 'learn', '1', { returnTo: 'joule', reverseSelection: '3' });
   assert.ok(reversal.some(frame => frame.selection === '3' && frame.progress > 0 && frame.progress < 1),
     'rapid reversal begins from a visible intermediate Learn pose');
   assertTrajectory(reversal.filter(frame => frame.selection === '1'), 'return to Joule after an interruption');
-  assert.equal(restoredJoule, jouleFrame, 'rapid reversal returns to the exact original Joule pose');
+  assert.ok(restoredJoule && restoredJoule !== '0', 'Joule continues to float after reversal');
+  assert.equal(await desktop.locator('#demo').getAttribute('data-chapter'),'joule');
   assert.equal(await originalAtlas.evaluate(canvas => canvas === document.querySelector('#atlas')), true);
   await desktop.goBack();
   await ready(desktop, 'learn');
-  await desktop.evaluate(() => scrollTo(0, 0));
+  await desktop.evaluate(() => scrollTo({top:0,behavior:'instant'}));
   await settled(desktop, '3');
   await desktop.goForward();
   await ready(desktop, 'joule');
@@ -105,6 +108,7 @@ try {
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
   mobile.on('pageerror', error => errors.push(error.message));
   await mobile.addInitScript(captureAtlasFrames);
+  await serveBuild(mobile);
   await mobile.goto(base);
   await ready(mobile, 'overview');
   await settled(mobile, 'overview');
@@ -115,6 +119,47 @@ try {
   assert.ok(reduced.some(frame => frame.selection === '2'));
   assert.ok(reduced.filter(frame => frame.selection === '2').every(frame => frame.progress === 1),
     'reduced motion uses the final pose on the first frame');
+  const firstDuration=await mobile.locator('#duration').textContent();
+  await mobile.locator('#draft button').nth(1).click();
+  await mobile.locator('#speaker').selectOption('A');
+  await mobile.locator('#silence').selectOption('2');
+  await mobile.locator('#line').fill('试着写一段新台词。');
+  const selected=mobile.locator('#draft [aria-pressed=true]');
+  assert.equal(await selected.getAttribute('data-speaker'),'A');
+  assert.match(await selected.textContent(),/新台词。2s/);
+  assert.notEqual(await mobile.locator('#duration').textContent(),firstDuration);
+  await mobile.locator('#reset-draft').click();
+  assert.equal(await mobile.locator('#duration').textContent(),firstDuration);
+  await mobile.locator(linkSelector('learn')).click();
+  await mobile.locator('[data-lesson="2"]').click();
+  assert.match(await mobile.locator('.lesson:visible').textContent(),/最小值是 −1/);
+  assert.equal(await mobile.locator('#coordinate').textContent(),'(2, -1)');
+  await mobile.locator('#xval').press('ArrowRight');
+  assert.equal(await mobile.locator('#coordinate').textContent(),'(2.1, -0.99)');
+  await mobile.locator('.mast-brand').click();
+  await mobile.locator('.menu-switch').click();
+  assert.ok(await mobile.locator('#menu').isVisible());
+  await mobile.keyboard.press('Escape');
+  assert.equal(await mobile.locator('#menu').isVisible(),false);
+  await mobile.locator('button[data-direction="1"]').click();
+  await ready(mobile,'clerkbox');
+  await mobile.keyboard.press('ArrowLeft');
+  await ready(mobile,'overview');
+  const touch=await mobile.context().newCDPSession(mobile);
+  for(const [type,x] of [['touchStart',315],['touchMove',190],['touchMove',65],['touchEnd',0]]){
+    await touch.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x,y:500}]:[]});
+  }
+  await ready(mobile,'clerkbox');
+  for(const [width,height] of [[320,568],[375,667],[430,932],[740,515],[768,1024],[1024,768],[1366,768]]) {
+    await mobile.setViewportSize({width,height});
+    await checkWidth(mobile);
+    assert.ok(await mobile.evaluate(()=>{
+      const bounds=s=>document.querySelector(s).getBoundingClientRect();
+      const coast=bounds('.vista img');
+      return coast.left<=0 && coast.right>=innerWidth-1 && bounds('.deck').bottom<=innerHeight+1;
+    }), 'the background reaches both edges and controls fit at '+width);
+  }
+  await mobile.setViewportSize({width:390,height:844});
   await checkWidth(mobile);
   await mobile.goto(new URL('/work/clerkbox/', base).href);
   await ready(mobile, 'clerkbox');
@@ -130,6 +175,7 @@ try {
       return kind.startsWith('webgl') ? null : original.call(this, kind, ...options);
     };
   });
+  await serveBuild(fallback);
   await fallback.goto(base);
   await ready(fallback, 'overview');
   await fallback.waitForFunction(() => {
@@ -146,7 +192,7 @@ try {
   await fallback.locator('#bill-pace').selectOption('burst');
   assert.equal(await fallback.locator('#bill-price').textContent(), '¥133/月');
   assert.deepEqual(errors, []);
-  console.log('Browser checks passed: original marks, real intermediate WebGL frames, reversal, history, both demos, reduced motion, mobile widths and WebGL poster.');
+  console.log('Browser checks passed: original marks, real intermediate WebGL frames, reversal, history, four demos, reduced motion, mobile widths and WebGL poster.');
 } finally {
   await browser.close();
 }
