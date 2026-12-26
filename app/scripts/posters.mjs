@@ -22,7 +22,7 @@ try {
   await page.addScriptTag({ content: bundle.outputFiles[0].text });
   for (const chapter of process.argv.length > 2
     ? process.argv.slice(2)
-    : ['overview', 'clerkbox', 'joule', 'podforge', 'learn']) {
+    : ['overview', 'clerkbox', 'joule', 'podforge', 'learn', 'search']) {
     const image = await page.evaluate((id) => {
       const canvas = document.createElement('canvas');
       const model = art.sculpture(canvas, id);

@@ -13,6 +13,7 @@ const brands = {
   joule: 'joule.png',
   podforge: 'podforge.svg',
   learn: 'learn.png',
+  search: 'search.png',
 };
 await mkdir(artifacts, { recursive: true });
 const browser = await chromium.launch({
@@ -22,7 +23,7 @@ const browser = await chromium.launch({
 
 try {
   const errors = [];
-  const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
+  const desktop = await browser.newPage({ locale: 'zh-CN', viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
   desktop.on('pageerror', error => errors.push(error.message));
   await desktop.addInitScript(captureAtlasFrames);
   await serveBuild(desktop);
@@ -105,7 +106,7 @@ try {
   await ready(desktop, 'joule');
   await settled(desktop, '1');
 
-  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+  const mobile = await browser.newPage({ locale: 'zh-CN', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
   mobile.on('pageerror', error => errors.push(error.message));
   await mobile.addInitScript(captureAtlasFrames);
   await serveBuild(mobile);
@@ -167,7 +168,7 @@ try {
   await checkWidth(mobile);
   await mobile.screenshot({ path: path.join(artifacts, 'clerkbox-mobile.png'), fullPage: true });
 
-  const fallback = await browser.newPage({ reducedMotion: 'reduce' });
+  const fallback = await browser.newPage({ locale: 'zh-CN', reducedMotion: 'reduce' });
   fallback.on('pageerror', error => errors.push(error.message));
   await fallback.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;

@@ -1,27 +1,31 @@
 ---
 import { Copy, Plus, ExternalLink, ChevronUp } from '@lucide/astro';
 import Wordmark from './Wordmark.astro';
-import { works } from '../products/catalog';
+import { catalog } from '../products/catalog';
+import { translator } from '../core/i18n';
+const en = Astro.url.pathname.startsWith('/en/');
+const t = translator(en);
+const works = catalog(en);
 import '../styles/story.css';
 
 const services = [
-  { name: '网站设计与开发', detail: '一起理清网站最想传达的内容。我们负责页面结构、视觉设计、前端开发和上线，涵盖品牌官网、产品站与活动页。' },
-  { name: '品牌视觉', detail: '从标志和配色出发，为产品界面、官网和宣传物料建立一套一致的视觉规范。' },
-  { name: '交互与动效', detail: '为操作设计清晰的反馈，为内容找到合适的节奏，从按钮的细微变化到可交互的三维场景。' },
-  { name: '长期维护', detail: '网站上线后，我们可以继续协助更新内容、优化体验，并根据反馈开发新功能。' },
+  { name: t('网站设计与开发', "Web design and development"), detail: t('一起理清网站最想传达的内容。我们负责页面结构、视觉设计、前端开发和上线，涵盖品牌官网、产品站与活动页。', "We help you decide what your site should say, then design, build and launch it. Our work spans brand websites, product pages and campaigns.") },
+  { name: t('品牌视觉', "Visual identity"), detail: t('从标志和配色出发，为产品界面、官网和宣传物料建立一套一致的视觉规范。', "We build a consistent visual language for your product, website and marketing materials, starting with your logo and colors.") },
+  { name: t('交互与动效', "Interaction and motion"), detail: t('为操作设计清晰的反馈，为内容找到合适的节奏，从按钮的细微变化到可交互的三维场景。', "We use motion to show what changed, from subtle button feedback to interactive 3D scenes.") },
+  { name: t('长期维护', "Ongoing support"), detail: t('网站上线后，我们可以继续协助更新内容、优化体验，并根据反馈开发新功能。', "After launch, we update content, refine the experience and develop new features based on feedback.") },
 ];
 const marks = ["xmzf.webp","rtstudio.webp","newyear.webp","laswl.webp","nexabox.webp","txstudio-v2.webp","xslg.png"];
 const members = [
   { name: 'XMZF vAI', href: '#studio' },
-  { name: '热土工作室', href: 'https://rtstu.com/' },
-  { name: '新启年工作室', href: 'https://newera2625.top/' },
-  { name: 'LaswI 工作室', href: 'https://laswi.com.cn/' },
-  { name: '源点开箱 · NexaBox', href: 'https://nexabox.de/' },
-  { name: 'TX 工作室', href: 'https://txgzsgw.mysxl.cn/' },
-  { name: '星数流光工作室', href: 'https://xslg.qnawa.cn/' },
+  { name: t('热土工作室', "RTStudio"), href: 'https://rtstu.com/' },
+  { name: t('新启年工作室', "New Era Studio"), href: 'https://newera2625.top/' },
+  { name: t('LaswI 工作室', "LaswI Studio"), href: 'https://laswi.com.cn/' },
+  { name: t('源点开箱 · NexaBox', "NexaBox"), href: 'https://nexabox.de/' },
+  { name: t('TX 工作室', "TX Studio"), href: 'https://txgzsgw.mysxl.cn/' },
+  { name: t('星数流光工作室', "Xingshu Liuguang Studio"), href: 'https://xslg.qnawa.cn/' },
 ];
 const socials = [
-  { name: 'Bilibili', handle: '哔哩哔哩', href: 'https://b23.tv/89YwEi4' },
+  { name: 'Bilibili', handle: t('哔哩哔哩', "Bilibili"), href: 'https://b23.tv/89YwEi4' },
   { name: 'X / Twitter', handle: '@xmzfstudio', href: 'https://x.com/xmzfstudio?s=21' },
   { name: 'YouTube', handle: '@XMZFstudio', href: 'https://www.youtube.com/@XMZFstudio' },
   { name: 'GitHub', handle: 'XMZF-vAI', href: 'https://github.com/XMZF-vAI' },
@@ -30,48 +34,48 @@ const socials = [
 <section id="works" class="wrap collection" aria-labelledby="work-title">
   <div class="section-heading reveal" id="products">
     <h2 class="display" id="work-title">Products</h2>
-    <span class="eyebrow">产品目录</span>
+    <span class="eyebrow">{t('产品目录', "Collection")}</span>
   </div>
   <div class="gallery-nav">
     {works.map(work =>
       <article class="item reveal">
-        <a class="work-row" data-chapter={work.id} href={`/work/${work.id}/`} aria-label={`查看 ${work.name} · ${work.label}`}>
+        <a class="work-row" data-chapter={work.id} href={`${en ? '/en' : ''}/work/${work.id}/`} aria-label={en ? `Explore ${work.name} · ${work.label}` : `查看 ${work.name} · ${work.label}`}>
           <span class="project-name"><img src={work.mark} alt="" width="48" height="48" loading="lazy"/>{work.name}</span>
           <span class="project-art"><img alt="" loading="lazy" src={`/${work.id}.webp`} width="220" height="220"/></span>
           <span class="project-info"><b>{work.label}</b><span>{work.detail}</span></span>
-          <span class="see">探索产品</span>
+          <span class="see">{t('探索产品', "Explore")}</span>
         </a>
-        <a class="external" href={work.href} aria-label={`访问 ${work.name} 官网`} title="产品官网"><ExternalLink size={20}/></a>
+        <a class="external" href={work.href} aria-label={en ? `Visit ${work.name}` : `访问 ${work.name} 官网`} title={t('产品官网', "Product site")}><ExternalLink size={20}/></a>
       </article>
     )}
   </div>
 </section>
 <section id="studio" class="wrap studio" aria-labelledby="studio-title">
-  <figure class="studio-photo reveal"><img loading="lazy" src="/studio.webp" width="1122" height="1402" alt="面向海面的工作台与天花板上的水纹，工作室概念图"/></figure>
+  <figure class="studio-photo reveal"><img loading="lazy" src="/studio.webp" width="1122" height="1402" alt={t('面向海面的工作台与天花板上的水纹，工作室概念图', "A desk overlooking the sea, with water reflected on the ceiling")}/></figure>
   <div class="reveal">
-    <p class="eyebrow">关于工作室</p>
+    <p class="eyebrow">{t('关于工作室', "About us")}</p>
     <h2 class="display" id="studio-title">The <em>Studio</em></h2>
-    <p class="prose">我们是 XMZF vAI，一家独立 AI 产品工作室。我们关心一件工具具体能帮上什么忙，比如核对一组文件、改好一段播客对白，或讲清一道数学题。</p>
-    <p class="prose">现在，XMZF Studio 与 vAI 的作品都汇集在这里。除了开发自己的 AI 产品，我们也与其他团队一起做设计和开发。</p>
+    <p class="prose">{t('我们是 XMZF vAI，一家独立 AI 产品工作室。我们关心一件工具具体能帮上什么忙，比如核对一组文件、改好一段播客对白，或讲清一道数学题。', "We’re XMZF vAI, an independent AI studio. We build tools for everyday tasks like checking files, editing a podcast or explaining a math problem.")}</p>
+    <p class="prose">{t('现在，XMZF Studio 与 vAI 的作品都汇集在这里。除了开发自己的 AI 产品，我们也与其他团队一起做设计和开发。', "This is the home of XMZF Studio and vAI. Alongside our own products, we design and build with other teams.")}</p>
     <div class="capabilities">
       {services.map(s=><details name="collaborate"><summary>{s.name}<Plus size={20}/></summary><p>{s.detail}</p></details>)}
     </div>
-    <a href="#contact" class="inline-link">洽谈合作</a>
+    <a href="#contact" class="inline-link">{t('洽谈合作', "Work with us")}</a>
   </div>
 </section>
 
 <section id="fluxion" aria-labelledby="alliance-title">
   <div class="alliance-scene">
-    <img class="sculpture" src="/fluxion.webp" loading="lazy" width="1942" height="809" alt="海面上的 Fluxion 金属雕塑概念图"/>
+    <img class="sculpture" src="/fluxion.webp" loading="lazy" width="1942" height="809" alt={t('海面上的 Fluxion 金属雕塑概念图', "A metal Fluxion sculpture reflected in the sea")}/>
     <div class="wrap reveal">
-      <p class="eyebrow"><img src="/alliance/mark.png" loading="lazy" alt="" width="29" height="29"/>独立工作室联盟</p>
+      <p class="eyebrow"><img src="/alliance/mark.png" loading="lazy" alt="" width="29" height="29"/>{t('独立工作室联盟', "Independent studio alliance")}</p>
       <h2 class="display" id="alliance-title">Fluxion</h2>
-      <p class="prose">Fluxion 由 XMZF vAI 发起，汇聚了七家独立工作室。我们交流开发经验，共享资源，把彼此的作品介绍给更多人。</p>
-      <a class="pill" href="https://fluxion.xmzf.space/">访问联盟官网<ExternalLink size={16}/></a>
+      <p class="prose">{t('Fluxion 由 XMZF vAI 发起，汇聚了七家独立工作室。我们交流开发经验，共享资源，把彼此的作品介绍给更多人。', "Founded by XMZF vAI, Fluxion brings seven independent studios together to share resources, trade ideas and introduce each other’s work to new audiences.")}</p>
+      <a class="pill" href="https://fluxion.xmzf.space/">{t('访问联盟官网', "Visit Fluxion")}<ExternalLink size={16}/></a>
     </div>
   </div>
   <div class="wrap fluxion-roster">
-    <h3 class="eyebrow">联盟成员</h3>
+    <h3 class="eyebrow">{t('联盟成员', "Member studios")}</h3>
     <ul>{members.map((member,i) => <li class="reveal">
       <a href={member.href} aria-label={member.name}>
         <img src={'/alliance/'+marks[i]} loading="lazy" width="56" height="56" alt=""/>
@@ -90,10 +94,10 @@ const socials = [
     <img src="/alliance/rtstudio.webp" loading="lazy" width="110" height="110" alt=""/>
   </div>
   <div class="reveal">
-    <p class="eyebrow">深度合作伙伴</p>
-    <h2 id="partner-title">热土工作室 <em>RTStudio</em></h2>
-    <p class="prose">热土工作室是一支专注于 IT 与科技的团队。我们同为 Fluxion 成员，也是长期合作伙伴。</p>
-    <a class="inline-link story-link" href="https://rtstu.com/">访问热土工作室<ExternalLink size={16}/></a>
+    <p class="eyebrow">{t('深度合作伙伴', "Long-term partner")}</p>
+    <h2 id="partner-title">{!en && '热土工作室 '}<em>RTStudio</em></h2>
+    <p class="prose">{t('热土工作室是一支专注于 IT 与科技的团队。我们同为 Fluxion 成员，也是长期合作伙伴。', "RTStudio is a technology team, a fellow member of Fluxion and our long-term partner.")}</p>
+    <a class="inline-link story-link" href="https://rtstu.com/">{t('访问热土工作室', "Visit RTStudio")}<ExternalLink size={16}/></a>
   </div>
 </section>
 
@@ -101,20 +105,20 @@ const socials = [
   <img class="tide" src="/tide.webp" width="1983" height="793" loading="lazy" alt=""/>
   <div class="wrap">
     <div class="correspondence reveal">
-      <p class="eyebrow">联系工作室</p>
+      <p class="eyebrow">{t('联系工作室', "Get in touch")}</p>
       <div class="mail">
         <a class="contact-email" href="mailto:hi@xmzf.space">hi<em>@</em>xmzf.space</a>
-        <button id="copy" class="circle enhanced" title="复制邮箱" aria-label="复制邮箱地址"><Copy/><span role="status"></span></button>
+        <button id="copy" class="circle enhanced" title={t('复制邮箱', "Copy email")} aria-label={t('复制邮箱地址', "Copy email address")}><Copy/><span role="status"></span></button>
       </div>
-      <p>产品反馈、项目合作或联盟联络，欢迎来信。</p>
+      <p>{t('产品反馈、项目合作或联盟联络，欢迎来信。', "Write to us about a product, a project or the alliance.")}</p>
     </div>
-    <nav class="story-social" aria-label="工作室社交媒体">
+    <nav class="story-social" aria-label={t('工作室社交媒体', "Social media")}>
       {socials.map(s=><a href={s.href} title={s.handle}>{s.name}<ExternalLink size={15}/></a>)}
     </nav>
     <div class="colophon">
-      <a href="/" data-chapter="overview"><Wordmark/></a>
+      <a href={en ? '/en/' : '/'} data-chapter="overview"><Wordmark/></a>
       <a href="https://github.com/xmzf">GitHub · xmzf</a>
-      <a href="#demo">回到顶部 <ChevronUp size={16}/></a>
+      <a href="#demo">{t('回到顶部', "Back to top")} <ChevronUp size={16}/></a>
     </div>
   </div>
 </footer>

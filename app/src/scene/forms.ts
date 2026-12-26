@@ -32,6 +32,11 @@ const shapes: Record<Chapter, Shape> = {
     profile: (t) => [0.45, 0.38, 2 * t + 0.4, 0.95],
     angle: [0.38, -0.16, 0.54],
   },
+  search: {
+    curve: (t) => [1.56 * cos(t), 1.56 * sin(t), 0.48 * sin(2 * t)],
+    profile: (t) => [0.72, 0.27, t + 0.4, 0.5],
+    angle: [0.22, -0.32, 0.72],
+  },
   learn: {
     curve: (t) => [
       1.62 * cos(t) + 0.61 * cos(2 * t),

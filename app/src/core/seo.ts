@@ -1,14 +1,17 @@
-import { works } from '../products/catalog';
+import { catalog } from '../products/catalog';
 import { titles, type Chapter } from './state';
 
-export function pageSeo(chapter: Chapter, site: string | URL) {
+export function pageSeo(chapter: Chapter, site: string | URL, en = false) {
+  const works = catalog(en);
   const home = new URL('/', site).href;
   const work = works.find((item) => item.id === chapter);
-  const canonical = new URL(work ? `/work/${work.id}/` : '/', home).href;
-  const title = titles[chapter];
-  const description = work
+  const canonical = new URL((en ? '/en' : '') + (work ? `/work/${work.id}/` : '/'), home).href;
+  const title = en ? (work ? work.name + ' · ' + work.label + ' | XMZF vAI' : 'XMZF vAI · Independent AI Studio') : titles[chapter];
+  const description = en
+    ? (work ? work.summary + ' ' + work.detail : 'XMZF vAI builds ClerkBox, Joule, PodForge, vAI Learn and vAI Search. We also design websites, brand identities and interactive experiences.')
+    : work
     ? `${work.name} 是 XMZF vAI 的${work.label}。${work.summary}${work.detail}`
-    : 'XMZF vAI 是独立 AI 产品工作室，开发 ClerkBox 本地 AI 工作台、Joule 编程订阅、PodForge 播客制作工具与 vAI Learn 学习辅导工具，也提供网站、品牌与交互设计服务。';
+    : 'XMZF vAI 是独立 AI 产品工作室，开发 ClerkBox 本地 AI 工作台、Joule 编程订阅、PodForge 播客制作工具、vAI Learn 学习辅导工具和 vAI Search 多引擎搜索，也提供网站、品牌与交互设计服务。';
   const image = new URL(work ? `/${work.id}.webp` : '/coast.webp', home).href;
   const organization = {
     '@type': 'Organization',
@@ -24,7 +27,7 @@ export function pageSeo(chapter: Chapter, site: string | URL) {
     '@id': `${home}#website`,
     name: 'XMZF vAI',
     url: home,
-    inLanguage: 'zh-CN',
+    inLanguage: ['zh-CN', 'en'],
     publisher: { '@id': organization['@id'] },
   };
   const product = work && {
@@ -40,7 +43,7 @@ export function pageSeo(chapter: Chapter, site: string | URL) {
     url: canonical,
     name: title,
     description,
-    inLanguage: 'zh-CN',
+    inLanguage: en ? 'en' : 'zh-CN',
     isPartOf: { '@id': website['@id'] },
     mainEntity: { '@id': product?.['@id'] ?? organization['@id'] },
   };
@@ -56,12 +59,12 @@ export function pageSeo(chapter: Chapter, site: string | URL) {
     openGraph: {
       'og:type': 'website',
       'og:site_name': 'XMZF vAI',
-      'og:locale': 'zh_CN',
+      'og:locale': en ? 'en_US' : 'zh_CN',
       'og:url': canonical,
       'og:title': title,
       'og:description': description,
       'og:image': image,
-      'og:image:alt': work ? `${work.name} 的三维概念图` : 'XMZF vAI 主站的海岸场景',
+      'og:image:alt': en ? (work ? work.name + ' in 3D' : 'The XMZF vAI coastline') : work ? `${work.name} 的三维概念图` : 'XMZF vAI 主站的海岸场景',
       'og:image:width': work ? '1000' : '1672',
       'og:image:height': work ? '1000' : '941',
     },

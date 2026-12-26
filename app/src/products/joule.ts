@@ -46,12 +46,12 @@ const calendars: Record<Pace, { sessions: number; weeks: number; description: st
 
 const money = (value: number) => Math.round((value + Number.EPSILON) * 100) / 100;
 
-function firstExceeded(plan: Plan, model: Model, usd: number, calendar: typeof calendars[Pace]) {
+function firstExceeded(plan: Plan, model: Model, usd: number, calendar: typeof calendars[Pace], en = false) {
   const eps = 1e-9; // Match Limiter.spend at exact capacity.
-  if (usd / calendar.sessions > plan.fiveHours + eps) return '五小时额度 $' + plan.fiveHours;
-  if (usd / calendar.weeks > plan.week + eps) return '周额度 $' + plan.week;
-  if (usd > plan.monthly + eps) return '月额度 $' + plan.monthly;
-  if (usd > plan.monthly * model.capShare + eps) return '单模型月额度 $' + plan.monthly * model.capShare;
+  if (usd / calendar.sessions > plan.fiveHours + eps) return (en ? 'five-hour limit of $' : '五小时额度 $') + plan.fiveHours;
+  if (usd / calendar.weeks > plan.week + eps) return (en ? 'weekly limit of $' : '周额度 $') + plan.week;
+  if (usd > plan.monthly + eps) return (en ? 'monthly limit of $' : '月额度 $') + plan.monthly;
+  if (usd > plan.monthly * model.capShare + eps) return (en ? 'per-model monthly limit of $' : '单模型月额度 $') + plan.monthly * model.capShare;
   return null;
 }
 
@@ -64,12 +64,13 @@ interface Estimate {
   detail: string;
 }
 
-export function estimateBill(modelId: string, millions: number, pace: Pace, fx: number): Estimate {
+export function estimateBill(modelId: string, millions: number, pace: Pace, fx: number, en = false): Estimate {
   const model = models.find(item => item.id === modelId);
   const calendar = calendars[pace];
+  const usage = en ? {even: 'Daily over four weeks', week: 'Evenly over seven days', burst: 'Within five hours'}[pace] : calendar?.description;
   if (!model || !calendar || !Number.isFinite(millions) || millions < 0 ||
       !Number.isFinite(fx) || fx <= 0 || !Number.isSafeInteger(Math.round(millions * 1e6))) {
-    return { listUSD: 0, listCNY: 0, plan: null, savingCNY: null, reason: '输入无效', detail: '请选择已收录模型并检查用量和换算汇率。' };
+    return { listUSD: 0, listCNY: 0, plan: null, savingCNY: null, reason: (en ? 'Invalid input' : '输入无效'), detail: (en ? 'Check the model, usage and exchange rate.' : '请选择已收录模型并检查用量和换算汇率。') };
   }
 
   const tokens = Math.round(millions * 1e6);
@@ -82,18 +83,18 @@ export function estimateBill(modelId: string, millions: number, pace: Pace, fx: 
   const listUSD = money(usd);
   const listCNY = money(usd * fx);
   if (!Number.isFinite(listCNY)) {
-    return { listUSD, listCNY: 0, plan: null, savingCNY: null, reason: '输入无效', detail: '换算结果超出有效范围。' };
+    return { listUSD, listCNY: 0, plan: null, savingCNY: null, reason: (en ? 'Invalid input' : '输入无效'), detail: (en ? 'Conversion out of range.' : '换算结果超出有效范围。') };
   }
   const qualifying = plans.find(plan => !firstExceeded(plan, model, usd, calendar));
   if (!qualifying) {
-    const limit = firstExceeded(plans[2], model, usd, calendar);
-    return { listUSD, listCNY, plan: null, savingCNY: null, reason: '超出单档额度',
-      detail: calendar.description + '，超过 Pro 的' + limit + '。' };
+    const limit = firstExceeded(plans[2], model, usd, calendar, en);
+    return { listUSD, listCNY, plan: null, savingCNY: null, reason: (en ? 'No plan covers this usage' : '超出单档额度'),
+      detail: en ? usage + ' exceeds the Pro ' + limit + '.' : calendar.description + '，超过 Pro 的' + limit + '。' };
   }
   if (listCNY <= qualifying.feeCNY) {
-    return { listUSD, listCNY, plan: null, savingCNY: null, reason: '按量付费更合适',
-      detail: '能覆盖这份用量的最低档是 ' + qualifying.label + '（¥' + qualifying.feeCNY + '）。订阅没有价格优势。' };
+    return { listUSD, listCNY, plan: null, savingCNY: null, reason: (en ? 'Pay as you go' : '按量付费更合适'),
+      detail: en ? `The lowest suitable plan is ${qualifying.label} (¥${qualifying.feeCNY}). Paying per use costs no more.` : '能覆盖这份用量的最低档是 ' + qualifying.label + '（¥' + qualifying.feeCNY + '）。订阅没有价格优势。' };
   }
   return { listUSD, listCNY, plan: qualifying, savingCNY: money(listCNY - qualifying.feeCNY),
-    reason: '预计每月节省', detail: calendar.description + '；' + model.label + ' 在此档的单模型月额度为 $' + (qualifying.monthly * model.capShare) + '。' };
+    reason: (en ? 'Monthly savings' : '预计每月节省'), detail: en ? `${usage}. Monthly limit for ${model.label} on this plan: $${qualifying.monthly * model.capShare}.` : calendar.description + '；' + model.label + ' 在此档的单模型月额度为 $' + (qualifying.monthly * model.capShare) + '。' };
 }

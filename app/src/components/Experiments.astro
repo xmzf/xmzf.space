@@ -1,44 +1,48 @@
 ---
-import { ChevronDown, GitBranch, ReceiptText, AudioLines, ChartSpline, RotateCcw } from '@lucide/astro';
+import { Search, ChevronDown, GitBranch, ReceiptText, AudioLines, ChartSpline, RotateCcw } from '@lucide/astro';
 import type { Chapter } from '../core/state';
 import { demoDefaults, estimateBill, getWorkflow, models, snapshotDate } from '../products';
-import { works } from '../products/catalog';
+import { catalog } from '../products/catalog';
+import { translator } from '../core/i18n';
+const en = Astro.url.pathname.startsWith('/en/');
+const t = translator(en);
+const works = catalog(en);
 import '../styles/lab.css';
 const {initial} = Astro.props as {initial:Chapter};
-const flow = getWorkflow('serial');
-const bill = estimateBill(demoDefaults.modelId,demoDefaults.millions,demoDefaults.pace,demoDefaults.fx);
+const flow = getWorkflow('serial', en);
+const bill = estimateBill(demoDefaults.modelId,demoDefaults.millions,demoDefaults.pace,demoDefaults.fx, en);
 const script = [
-  ['A','为什么海浪能让人放松？','0.5'],
-  ['B','也许是因为它有节奏，却又从不完全重复。','1'],
-  ['A','像在听一段没有结尾的即兴演奏。','0.5'],
-  ['B','我们安静一会儿，听听下一阵浪声。','1.5'],
+  ['A',t('为什么海浪能让人放松？', "Why do waves help us relax?"),'0.5'],
+  ['B',t('也许是因为它有节奏，却又从不完全重复。', "Maybe it’s the rhythm. It never quite repeats."),'1'],
+  ['A',t('像在听一段没有结尾的即兴演奏。', "Like a piece of music that never ends."),'0.5'],
+  ['B',t('我们安静一会儿，听听下一阵浪声。', "Let’s pause and listen for the next wave."),'1.5'],
 ];
 const explanation = [
-  ['观察原式','y = x² − 4x + 3','一次项系数是 −4。取它的一半 −2，再平方，得到 4。'],
-  ['配成平方','y = (x − 2)² − 1','先加 4 再减 4，前三项凑成完全平方，剩下 3 − 4 = −1。'],
-  ['找到最低点','(2, −1)','平方项总是大于或等于 0。当 x = 2 时，它等于 0，所以函数最小值是 −1。'],
+  [t('观察原式', "Inspect"),'y = x² − 4x + 3',t('一次项系数是 −4。取它的一半 −2，再平方，得到 4。', "Half the coefficient of x is −2. Squaring it gives 4.")],
+  [t('配成平方', "Square"),'y = (x − 2)² − 1',t('先加 4 再减 4，前三项凑成完全平方，剩下 3 − 4 = −1。', "Add and subtract 4 to form a perfect square. The constant becomes 3 − 4 = −1.")],
+  [t('找到最低点', "Minimum"),'(2, −1)',t('平方项总是大于或等于 0。当 x = 2 时，它等于 0，所以函数最小值是 −1。', "The square is never negative. It reaches zero at x = 2, so the minimum is −1.")],
 ];
 ---
-<section id="details" data-chapter={initial} hidden={initial==='overview'} aria-label="产品演示">
+<section id="details" data-chapter={initial} hidden={initial==='overview'} aria-label={t('产品演示', "Product demos")}>
   <div class="wrap">
     {works.map(work=><div class="lab-top" data-panel={work.id} hidden={initial!==work.id}>
-      <div class="eyebrow"><img src={work.mark} alt="" width="28" height="28"/>{work.name} · 互动演示</div>
-      <a class="inline-link" href={work.href}>打开 {work.name} 官网</a>
+      <div class="eyebrow"><img src={work.mark} alt="" width="28" height="28"/>{work.name} · {t('互动演示', "Interactive demo")}</div>
+      <a class="inline-link" href={work.href}>{en ? `Open ${work.name}` : `打开 ${work.name} 官网`}</a>
     </div>)}
     <div class="lab" data-panel="clerkbox" hidden={initial!=='clerkbox'}>
       <div class="lab-copy">
-        <h2>让助手分工</h2>
-        <p>发布前有三项资料要核对。试着把它们改成并行任务，看看汇总前可以同时做几件事。</p>
-        <div class="switch" role="group" aria-label="工作流编排方式">
-          <button data-mode="serial" aria-pressed="true">串行</button>
-          <button data-mode="parallel" aria-pressed="false">并行</button>
+        <h2>{t('让助手分工', "Split the work")}</h2>
+        <p>{t('发布前有三项资料要核对。试着把它们改成并行任务，看看汇总前可以同时做几件事。', "Three checks are due before release. Switch to parallel mode to see which tasks can run together.")}</p>
+        <div class="switch" role="group" aria-label={t('工作流编排方式', "Workflow mode")}>
+          <button data-mode="serial" aria-pressed="true">{t('串行', "Serial")}</button>
+          <button data-mode="parallel" aria-pressed="false">{t('并行', "Parallel")}</button>
         </div>
-        <p class="metrics" aria-live="polite">共 <b id="flow-count">{flow.steps.length}</b> 个步骤，最大并行度 <b id="flow-lanes">{flow.lanes}</b></p>
-        <details><summary>查看工作流脚本<ChevronDown size={16}/></summary><pre><code id="flow-script">{flow.script}</code></pre></details>
+        <p class="metrics" aria-live="polite">{t('共 ', "Steps: ")}<b id="flow-count">{flow.steps.length}</b>{t(' 个步骤，最大并行度 ', " · Parallel tasks: ")}<b id="flow-lanes">{flow.lanes}</b></p>
+        <details><summary>{t('查看工作流脚本', "View workflow script")}<ChevronDown size={16}/></summary><pre><code id="flow-script">{flow.script}</code></pre></details>
       </div>
       <div id="studio-desk" class="instrument" data-mode="serial">
-        <h3><GitBranch/>发布资料核对</h3>
-        <div class="flow-map" role="group" aria-label="选择工作流步骤">
+        <h3><GitBranch/>{t('发布资料核对', "Release checks")}</h3>
+        <div class="flow-map" role="group" aria-label={t('选择工作流步骤', "Select a step")}>
           <svg viewBox="0 0 300 180" preserveAspectRatio="none" aria-hidden="true" fill="none">
             <path class="serial" d="M50 38H250 V84 Q250 90 244 90 H156 Q150 90 150 96 V146"/>
             <path class="parallel" d="M50 38 V86 Q50 94 58 94H242 Q250 94 250 86V38 M150 38V146"/>
@@ -50,53 +54,53 @@ const explanation = [
     </div>
     <div class="lab" data-panel="joule" hidden={initial!=='joule'}>
       <div class="lab-copy">
-        <h2>每月要花多少？</h2>
-        <p>选择常用模型和用量，比较订阅与按量付费的费用。</p>
+        <h2>{t('每月要花多少？', "What will it cost?")}</h2>
+        <p>{t('选择常用模型和用量，比较订阅与按量付费的费用。', "Choose a model and usage level to compare monthly plans with pay-as-you-go pricing.")}</p>
         <div class="choices">
-          <label>常用模型<span><select id="bill-model">{models.map(m=><option value={m.id} selected={m.id===demoDefaults.modelId}>{m.label}</option>)}</select><ChevronDown size={16}/></span></label>
-          <label>使用频率<span><select id="bill-pace"><option value="even">全月均匀使用</option><option value="week">集中在一周</option><option value="burst">集中在五小时</option></select><ChevronDown size={16}/></span></label>
+          <label>{t('常用模型', "Model")}<span><select id="bill-model">{models.map(m=><option value={m.id} selected={m.id===demoDefaults.modelId}>{m.label}</option>)}</select><ChevronDown size={16}/></span></label>
+          <label>{t('使用频率', "Usage pattern")}<span><select id="bill-pace"><option value="even">{t('全月均匀使用', "Evenly over a month")}</option><option value="week">{t('集中在一周', "In one week")}</option><option value="burst">{t('集中在五小时', "In five hours")}</option></select><ChevronDown size={16}/></span></label>
         </div>
-        <label class="usage" for="bill-volume">月用量 <output id="bill-volume-out" for="bill-volume">{demoDefaults.millions} 百万 Token</output></label>
+        <label class="usage" for="bill-volume">{t('月用量', "Monthly usage")} <output id="bill-volume-out" for="bill-volume">{demoDefaults.millions} {t('百万 Token', "million tokens")}</output></label>
         <input type="range" id="bill-volume" min="1" max="100" value={demoDefaults.millions}/>
-        <details><summary>估算依据<ChevronDown size={16}/></summary>
+        <details><summary>{t('估算依据', "How we estimate")}<ChevronDown size={16}/></summary>
           <p id="bill-detail">{bill.detail}</p>
-          <p>以每次 2 万输入（1.8 万缓存）与 2 千输出估算。示例汇率 $1 = ¥7.00。费率快照 {snapshotDate}，价格和手续费以商城结算为准。</p>
+          <p>{t('以每次 2 万输入（1.8 万缓存）与 2 千输出估算。示例汇率 $1 = ¥7.00。费率快照 ', "Each request uses 20,000 input tokens (18,000 cached) and 2,000 output tokens. Example rate $1 = ¥7.00. Rates as of ")}{snapshotDate}{t('，价格和手续费以商城结算为准。', ". Final prices and fees appear at checkout.")}</p>
         </details>
       </div>
       <div class="instrument receipt" aria-live="polite">
-        <h3><ReceiptText/>月费对比</h3>
-        <div class="cost"><span>按量付费</span><strong id="bill-list">¥{bill.listCNY.toFixed(2)}</strong></div>
+        <h3><ReceiptText/>{t('月费对比', "Monthly costs")}</h3>
+        <div class="cost"><span>{t('按量付费', "Pay as you go")}</span><strong id="bill-list">¥{bill.listCNY.toFixed(2)}</strong></div>
         <div class="bar"><i></i></div>
-        <div class="cost"><span id="bill-plan">Joule {bill.plan?.label}</span><strong id="bill-price">¥{bill.plan?.feeCNY}/月</strong></div>
+        <div class="cost"><span id="bill-plan">Joule {bill.plan?.label}</span><strong id="bill-price">¥{bill.plan?.feeCNY}{t('/月', "/mo")}</strong></div>
         <div class="bar"><i id="ratio"></i></div>
-        <div class="readout"><b id="bill-saving">预计每月节省 ¥{bill.savingCNY?.toFixed(2)}</b><span>估算</span></div>
+        <div class="readout"><b id="bill-saving">{t('预计每月节省', "Monthly savings")} ¥{bill.savingCNY?.toFixed(2)}</b><span>{t('估算', "Estimate")}</span></div>
       </div>
     </div>
     <div class="lab" data-panel="podforge" hidden={initial!=='podforge'}>
       <div class="lab-copy">
-        <h2>听见对话的节奏</h2>
-        <p>为《听海》改一段台词，调整主持人和停顿。时间轴会按字数估算每段的时长。</p>
+        <h2>{t('听见对话的节奏', "Hear the rhythm")}</h2>
+        <p>{t('为《听海》改一段台词，调整主持人和停顿。时间轴会按字数估算每段的时长。', "Edit a line in Ocean Sounds, switch speakers or add a pause. The timeline estimates each line’s duration.")}</p>
         <div class="choices">
-          <label>主持人<span><select id="speaker"><option>A</option><option>B</option></select><ChevronDown size={16}/></span></label>
-          <label>段后停顿<span><select id="silence">{[0,.5,1,1.5,2].map(n=><option value={n} selected={n===.5}>{n} 秒</option>)}</select><ChevronDown size={16}/></span></label>
+          <label>{t('主持人', "Host")}<span><select id="speaker"><option>A</option><option>B</option></select><ChevronDown size={16}/></span></label>
+          <label>{t('段后停顿', "Pause after")}<span><select id="silence">{[0,.5,1,1.5,2].map(n=><option value={n} selected={n===.5}>{n}{t(' 秒', " s")}</option>)}</select><ChevronDown size={16}/></span></label>
         </div>
-        <label>台词<textarea id="line" rows="3" maxlength="100">{script[0][1]}</textarea></label>
-        <button id="reset-draft" class="inline-link"><RotateCcw size={15}/>恢复示例</button>
+        <label>{t('台词', "Line")}<textarea id="line" rows="3" maxlength="100">{script[0][1]}</textarea></label>
+        <button id="reset-draft" class="inline-link"><RotateCcw size={15}/>{t('恢复示例', "Reset script")}</button>
       </div>
       <div class="instrument draft">
-        <h3><AudioLines/>听海 · 双人文稿</h3>
+        <h3><AudioLines/>{t('听海 · 双人文稿', "Ocean Sounds · Script")}</h3>
         <div id="timeline" aria-hidden="true"></div>
         <div id="draft">
           {script.map(([who,line,pause],i)=><button data-pause={pause} aria-pressed={i===0?'true':'false'}><b>{who}</b><span>{line}</span><small>{pause}s</small></button>)}
         </div>
-        <div class="readout"><b id="duration"></b><span>按 4 字 / 秒估算</span></div>
+        <div class="readout"><b id="duration"></b><span>{t('按 4 字 / 秒估算', "150 words/min")}</span></div>
       </div>
     </div>
     <div class="lab" data-panel="learn" hidden={initial!=='learn'}>
       <div class="lab-copy">
-        <h2>找出最低点</h2>
-        <p>二次函数 y = x² − 4x + 3 的最小值是多少？</p>
-        <div class="switch" role="group" aria-label="解题步骤">
+        <h2>{t('找出最低点', "Find the minimum")}</h2>
+        <p>{t('二次函数 y = x² − 4x + 3 的最小值是多少？', "What is the minimum value of y = x² − 4x + 3?")}</p>
+        <div class="switch" role="group" aria-label={t('解题步骤', "Solution steps")}>
           {explanation.map(([label],i)=><button data-lesson={i} aria-pressed={i===0?'true':'false'}>{label}</button>)}
         </div>
         <div aria-live="polite">
@@ -104,8 +108,8 @@ const explanation = [
         </div>
       </div>
       <div class="instrument plot" data-step="0">
-        <h3><ChartSpline/>二次函数 · 图象</h3>
-        <svg viewBox="0 0 340 214" role="img" aria-label="抛物线穿过 (1,0) 和 (3,0)，顶点为 (2,−1)">
+        <h3><ChartSpline/>{t('二次函数 · 图象', "Quadratic graph")}</h3>
+        <svg viewBox="0 0 340 214" role="img" aria-label={t('抛物线穿过 (1,0) 和 (3,0)，顶点为 (2,−1)', "Parabola through (1,0) and (3,0) with vertex (2,−1)")}>
           <defs><pattern id="grid" x="70" y="147" width="50" height="25" patternUnits="userSpaceOnUse"><path d="M0 25 V0 H50" stroke="#cad6df" fill="none"/></pattern></defs>
           <rect width="340" height="214" fill="url(#grid)"/>
           <path d="M0 147H340M70 0V214" stroke="#708091"/>
@@ -115,9 +119,28 @@ const explanation = [
           <g class="vertex"><path d="M70 172H170" stroke="#ea5d22" stroke-dasharray="4 4"/><circle cx="170" cy="172" r="5" fill="#e14f1e"/><text x="182" y="191" fill="#a52d09" font-size="14">(2, −1)</text></g>
           <circle id="probe" cx="120" cy="147" r="5" fill="#16456e"/>
         </svg>
-        <label for="xval">移动图上的点<output id="coordinate" for="xval">(1, 0)</output></label>
+        <label for="xval">{t('移动图上的点', "Move the point")}<output id="coordinate" for="xval">(1, 0)</output></label>
         <input type="range" min="-.5" max="4.5" step=".1" value="1" id="xval"/>
       </div>
+    </div>
+    <div class="lab" data-panel="search" hidden={initial!=='search'}>
+      <div class="lab-copy">
+        <h2>{t('从一个问题出发', 'Start with a question')}</h2>
+        <p>{t('vAI Search 会合并多个引擎的重复结果。选一个搜索范围，或切换到 AI 模式，查看带引用的回答。', 'vAI Search combines results from multiple engines and removes duplicates. Pick a category or ask AI for an answer with sources.')}</p>
+      </div>
+      <form class="instrument search-box" action="https://s.xmzf.space/search" method="get" role="search">
+        <h3><img src="/brands/search.png" width="32" height="32" alt=""/>vAI Search</h3>
+        <div class="query">
+          <input type="search" name="q" required maxlength="300" pattern={String.raw`.*\S.*`} aria-label={t('搜索内容','Search query')} placeholder={t('为什么海水是蓝色的？','Why is the ocean blue?')}/>
+          <button aria-label={t('搜索','Search')}><Search size={20}/></button>
+        </div>
+        <div class="scopes" role="radiogroup" aria-label={t('搜索范围','Search category')}>
+          {[
+            ['all',t('全部','All')],['ai',t('AI 模式','AI mode')],['images',t('图片','Images')],
+            ['videos',t('视频','Videos')],['news',t('资讯','News')],['scholar',t('学术','Scholar')],['code',t('代码','Code')]
+          ].map(([value,label]) => <label><input type="radio" name="v" value={value} checked={value==='all'}/>{label}</label>)}
+        </div>
+      </form>
     </div>
   </div>
 </section>

@@ -23,4 +23,37 @@ export const works = [
     detail: '通过抛物线理解配方与最小值的关系。',
     action: '试一道题', href: 'https://learn.xmzf.space/',
   },
+  {
+    id: 'search', name: 'vAI Search', label: '多引擎搜索', mark: '/brands/search.png',
+    summary: '一次搜索，汇集多个来源。用 AI 追问，沿着引用找到原文。',
+    detail: '跨来源查找网页、图片、论文和代码。',
+    action: '试试搜索', href: 'https://s.xmzf.space/',
+  },
 ] as const;
+
+const englishCopy = {
+  clerkbox: {
+    label: 'Local AI workspace', summary: 'Give AI assistants different jobs on your local files in one workspace.',
+    detail: 'Split a review into tasks and bring the findings together.', action: 'Build a workflow',
+  },
+  joule: {
+    label: 'AI coding plans', summary: 'Code with AI for a flat monthly fee, starting at ¥9.',
+    detail: 'Compare a subscription with pay-as-you-go pricing.', action: 'Estimate costs',
+  },
+  podforge: {
+    label: 'Podcast production', summary: 'Turn a topic into a conversation between two hosts, then produce an episode.',
+    detail: 'Assign lines, edit the script and generate voices.', action: 'Edit a script',
+  },
+  learn: {
+    label: 'Study companion', summary: 'Take a photo of a problem and follow the solution with formulas and diagrams.',
+    detail: 'Find the minimum of a parabola by completing the square.', action: 'Try a problem',
+  },
+  search: {
+    label: 'Multi-engine search', summary: 'Search across sources, ask AI follow-ups and trace answers back to the originals.',
+    detail: 'Find web pages, images, papers and code in one place.', action: 'Try a search',
+  },
+};
+
+export function catalog(en: boolean) {
+  return works.map(work => en ? { ...work, ...englishCopy[work.id] } : work);
+}

@@ -57,7 +57,7 @@ export function connectSound(button: HTMLButtonElement) {
       running = !running;
       await sync();
       button.setAttribute('aria-pressed', String(running));
-      document.getElementById('sound-state')!.textContent = running ? '开' : '关';
+      document.getElementById('sound-state')!.textContent = document.documentElement.lang === 'en' ? (running ? 'On' : 'Off') : (running ? '开' : '关');
     } catch {
       button.hidden = true;
     }

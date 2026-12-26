@@ -13,7 +13,7 @@ const browser = await chromium.launch({
 try {
   const samples = [];
   for (let pass = 1; pass <= 3; pass++) {
-    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const context = await browser.newContext({ locale: 'zh-CN', viewport: { width: 1440, height: 900 } });
     const page = await context.newPage();
     await serveBuild(page);
     await page.goto(base);

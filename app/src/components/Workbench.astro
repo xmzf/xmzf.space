@@ -3,37 +3,42 @@ import { ArrowLeft, ArrowRight, LayoutGrid, Pause, Play, Mail, ChevronDown, Orbi
 import Wordmark from './Wordmark.astro';
 import Experiments from './Experiments.astro';
 import StudioStory from './StudioStory.astro';
-import { works } from '../products/catalog';
+import { catalog } from '../products/catalog';
 import type { Chapter } from '../core/state';
+import { translator } from '../core/i18n';
+const en = Astro.url.pathname.startsWith('/en/');
+const t = translator(en);
+const works = catalog(en);
 import '../styles/gallery.css';
 
 interface Props { initial?: Chapter }
 const { initial = 'overview' } = Astro.props;
 const pages = [
-  {id: 'overview', name: 'XMZF vAI', label: 'Independent AI Studio', summary: '为工作、创作与学习打造工具。'},
+  {id: 'overview', name: 'XMZF vAI', label: 'Independent AI Studio', summary: t('为工作、创作与学习打造工具。', "Tools for work, creativity and learning.")},
   ...works,
 ];
 const number = pages.findIndex(page => page.id === initial)+1;
 ---
-<a class="skip" href="#works">跳到产品目录</a>
+<a class="skip" href="#works">{t('跳到产品目录', "Skip to products")}</a>
 <header class="mast">
   <div class="mast-inner">
-    <a class="mast-brand" href="/" data-chapter="overview" aria-label="XMZF vAI 工作室首页"><Wordmark /></a>
-    <nav id="menu" aria-label="主导航">
-      <a href="/" data-chapter="overview" aria-current={initial==='overview'?'page':undefined}>首页</a>
-      <a href="#works">产品</a>
-      <a href="#studio">工作室</a>
-      <a href="#fluxion">Fluxion 联盟</a>
-      <a href="#partners">合作伙伴</a>
+    <a class="mast-brand" href={en ? '/en/' : '/'} data-chapter="overview" aria-label={t('XMZF vAI 工作室首页', "XMZF vAI home")}><Wordmark /></a>
+    <nav id="menu" aria-label={t('主导航', "Main navigation")}>
+      <a href={en ? '/en/' : '/'} data-chapter="overview" aria-current={initial==='overview'?'page':undefined}>{t('首页', "Home")}</a>
+      <a href="#works">{t('产品', "Products")}</a>
+      <a href="#studio">{t('工作室', "Studio")}</a>
+      <a href="#fluxion">{t('Fluxion 联盟', "Fluxion")}</a>
+      <a href="#partners">{t('合作伙伴', "Partners")}</a>
     </nav>
     <div class="mast-end">
-      <a class="contact-link" href="#contact"><Mail size={16}/>联系我们</a>
-      <button class="menu-switch enhanced" aria-expanded="false" aria-controls="menu" aria-label="导航菜单"><span></span><span></span></button>
+      <a id="language" href={en ? Astro.url.pathname.slice(3) + '?lang=zh' : '/en' + Astro.url.pathname} lang={en ? 'zh-CN' : 'en'} aria-label={en ? '切换到中文' : 'Switch to English'}>{en ? '中文' : 'EN'}</a>
+      <a class="contact-link" href="#contact"><Mail size={16}/>{t('联系我们', "Contact")}</a>
+      <button class="menu-switch enhanced" aria-expanded="false" aria-controls="menu" aria-label={t('导航菜单', "Menu")}><span></span><span></span></button>
     </div>
   </div>
 </header>
 <main>
-  <section id="demo" class="gallery" data-chapter={initial} aria-label="工作室与产品展示" aria-roledescription="轮播">
+  <section id="demo" class="gallery" data-chapter={initial} aria-label={t('工作室与产品展示', "Studio and products")} aria-roledescription={t('轮播', "Carousel")}>
     <div class="vista" aria-hidden="true"><img src="/coast.webp" fetchpriority="high" width="1672" height="941" alt=""/>
       <div class="glints">{Array.from({length:24},(_,i)=><i style={`left:${(i*43)%97}%;top:${((i*37)%100)}%;animation-delay:-${(i*.73).toFixed(2)}s;animation-duration:${3+(i%5)*.49}s`}></i>)}</div>
     </div>
@@ -41,7 +46,7 @@ const number = pages.findIndex(page => page.id === initial)+1;
       <div class="model">
         <img id="atlas-poster" src={`/${initial}.webp`} alt="" width="1000" height="1000" fetchpriority="high" />
         <canvas id="atlas" aria-hidden="true"></canvas>
-        <span aria-hidden="true" class="drag-hint"><Orbit size={16}/>拖动旋转</span>
+        <span aria-hidden="true" class="drag-hint"><Orbit size={16}/>{t('拖动旋转', "Drag to rotate")}</span>
       </div>
       <div class="gallery-copy" aria-live="polite">
         {pages.map(page =>
@@ -50,12 +55,12 @@ const number = pages.findIndex(page => page.id === initial)+1;
             <h1 tabindex="-1" aria-label={page.name}>
               {page.id==='overview' ? <Fragment>XMZF <em>vAI</em></Fragment> : page.name}
             </h1>
-            <p class="summary">{page.id==='overview' && <span>独立 AI 产品工作室<span class="comma">，</span></span>}{page.summary}</p>
+            <p class="summary">{page.id==='overview' && !en && <span>独立 AI 产品工作室<span class="comma">，</span></span>}{page.summary}</p>
             <div class="hero-actions">
-              {page.id === 'overview' ? <a class="pill" href="#works"><LayoutGrid size={17} />探索产品</a> :
+              {page.id === 'overview' ? <a class="pill" href="#works"><LayoutGrid size={17} />{t('探索产品', "Explore products")}</a> :
                 <Fragment>
                   <a class="pill" href="#details">{'action' in page && page.action}<ChevronDown size={18}/></a>
-                  {'href' in page && <a class="inline-link" href={page.href}>进入产品</a>}
+                  {'href' in page && <a class="inline-link" href={page.href}>{t('进入产品', "Open app")}</a>}
                 </Fragment>}
             </div>
           </div>
@@ -64,21 +69,21 @@ const number = pages.findIndex(page => page.id === initial)+1;
     </div>
     <div class="deck">
       <div class="pager enhanced">
-        <button class="circle" data-direction="-1" aria-label="上一页"><ArrowLeft size={21}/></button>
-        <button class="circle" data-direction="1" aria-label="下一页"><ArrowRight size={21}/></button>
+        <button class="circle" data-direction="-1" aria-label={t('上一页', "Previous slide")}><ArrowLeft size={21}/></button>
+        <button class="circle" data-direction="1" aria-label={t('下一页', "Next slide")}><ArrowRight size={21}/></button>
         <div class="counter"><b id="number">0{number}</b>
-          <div class="track" style={`--slide:${number-1}`}>
-            {pages.map(page => <a href={page.id==='overview'?'/':`/work/${page.id}/`} data-chapter={page.id} aria-label={page.name} aria-current={initial===page.id?'page':undefined}></a>)}
+          <div class="track" style={`--slide:${number-1};--count:${pages.length}`}>
+            {pages.map(page => <a href={(en ? '/en' : '') + (page.id==='overview'?'/':`/work/${page.id}/`)} data-chapter={page.id} aria-label={page.name} aria-current={initial===page.id?'page':undefined}></a>)}
           </div><span>0{pages.length}</span>
         </div>
       </div>
       <a class="scroll-cue" href={initial==='overview'?'#works':'#details'}>Scroll<i></i></a>
       <div class="player enhanced">
-        <button id="sound" aria-label="海浪环境音" aria-pressed="false" title="海浪环境音">
+        <button id="sound" aria-label={t('海浪环境音', "Ocean sounds")} aria-pressed="false" title={t('海浪环境音', "Ocean sounds")}>
           <span class="wave" aria-hidden="true">{[6,12,19,10,16,22,12,6].map((height,i)=><i style={`height:${height}px;animation-delay:-${i*.29}s`}></i>)}</span>
-          <span>声音<span id="sound-state">关</span></span>
+          <span>{t('声音', "Sound ")}<span id="sound-state">{t('关', "Off")}</span></span>
         </button>
-        <button id="reduce-motion" class="circle" type="button" aria-label="暂停动效" aria-pressed="false" title="暂停动效">
+        <button id="reduce-motion" class="circle" type="button" aria-label={t('暂停动效', "Pause motion")} aria-pressed="false" title={t('暂停动效', "Pause motion")}>
           <Pause class="pause" size={16} fill="currentColor"/><Play class="play" size={16} fill="currentColor"/>
         </button>
       </div>

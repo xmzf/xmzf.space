@@ -3,5 +3,5 @@
 set -eu
 cd "$(dirname "$0")"
 (cd app && npm ci && npm run build)
-rm -rf _astro brands work
+rm -rf _astro brands work en
 cp -R app/dist/. .

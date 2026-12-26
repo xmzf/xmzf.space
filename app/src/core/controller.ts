@@ -1,8 +1,12 @@
+import { mountSnow } from './snow';
 import { chapters, chapterForPath, type Chapter } from './state';
 import { pageSeo } from './seo';
 import { connectLab } from './lab';
 import { connectSound } from './sound';
 
+import { clientEnglish, translator } from './i18n';
+const en = clientEnglish();
+const t = translator(en);
 const root = document.documentElement;
 const byId = (id: string) => document.getElementById(id)!;
 const gallery = byId('demo');
@@ -22,6 +26,17 @@ const intros = document.querySelectorAll<HTMLElement>('[data-intro]');
 const backdrop = get('.vista');
 const photo = get('.studio-photo img');
 
+const language = byId('language') as HTMLAnchorElement;
+language.addEventListener('click', event => {
+  event.preventDefault();
+  const url = new URL(language.href);
+  url.hash = location.hash;
+  url.search = location.search;
+  url.searchParams.delete('lang');
+  try { localStorage.setItem('xmzf-lang', en ? 'zh' : 'en'); }
+  catch { if (en) url.searchParams.set('lang', 'zh'); }
+  location.assign(url);
+});
 function position() {
   const distance = Math.min(gallery.offsetHeight, Math.max(0, -gallery.getBoundingClientRect().top));
   backdrop.style.transform = reduced ? '' : `scale(${1 + (distance / gallery.offsetHeight) * 0.09})`;
@@ -46,13 +61,18 @@ function setMotion(still: boolean) {
   reduced = still;
   root.classList.toggle('still', still);
   motion.setAttribute('aria-pressed', String(still));
-  motion.title = still ? '开启动效' : '暂停动效';
+  motion.title = still ? t('开启动效', 'Resume motion') : t('暂停动效', 'Pause motion');
   motion.setAttribute('aria-label', motion.title);
   position();
   scene?.update(current, still);
 }
 function updateHead(chapter: Chapter) {
-  const seo = pageSeo(chapter, canonical.href);
+  const seo = pageSeo(chapter, canonical.href, en);
+  const path = new URL(seo.canonical).pathname.replace(/^\/en\//, '/');
+  document.querySelectorAll<HTMLLinkElement>('link[hreflang]').forEach(link => {
+    link.href = new URL((link.hreflang === 'en' ? '/en' : '') + path, canonical.href).href;
+  });
+  language.href = en ? path + '?lang=zh' : '/en' + path;
   document.title = seo.title;
   canonical.href = seo.canonical;
   for (const [name, value] of Object.entries({ description: seo.description, ...seo.twitter })) {
@@ -88,7 +108,7 @@ function select(chapter: Chapter) {
   else nav.removeAttribute('aria-current');
 }
 function navigate(chapter: Chapter, focus = false) {
-  const path = chapter === 'overview' ? '/' : '/work/' + chapter + '/';
+  const path = (en ? '/en' : '') + (chapter === 'overview' ? '/' : '/work/' + chapter + '/');
   if (location.pathname !== path || location.hash) history.pushState(null, '', path);
   select(chapter);
   if (focus) get('[data-intro]:not([hidden]) h1').focus({ preventScroll: true });
@@ -178,14 +198,14 @@ copy.onclick = async () => {
   const address = get('.contact-email');
   try {
     await navigator.clipboard.writeText(address.textContent!.trim());
-    message.textContent = '已复制';
+    message.textContent = t('已复制', 'Copied');
   } catch {
     const r = document.createRange();
     r.selectNodeContents(address);
     const selection = window.getSelection();
     selection?.removeAllRanges();
     selection?.addRange(r);
-    message.textContent = '请手动复制';
+    message.textContent = t('请手动复制', 'Copy manually');
   }
   timeout = window.setTimeout(() => (message.textContent = ''), 2200);
 };
@@ -194,6 +214,7 @@ select(current);
 motion.onclick = () => setMotion(!reduced);
 systemMotion.onchange = (e) => setMotion(e.matches);
 setMotion(reduced);
+mountSnow(gallery);
 root.classList.add('js');
 window.addEventListener('scroll', scroll, { passive: true });
 window.addEventListener('resize', scroll);

@@ -1,5 +1,8 @@
 import { demoDefaults, estimateBill, getWorkflow, type Pace, type WorkflowMode } from '../products';
 
+import { clientEnglish, translator } from './i18n';
+const en = clientEnglish();
+const t = translator(en);
 const byId = (id: string) => document.getElementById(id)!;
 const input = (id: string) => byId(id) as HTMLInputElement;
 function select(group: HTMLButtonElement[], selected: number) {
@@ -9,12 +12,12 @@ function select(group: HTMLButtonElement[], selected: number) {
 function workflow() {
   const modes = [...document.querySelectorAll<HTMLButtonElement>('button[data-mode]')];
   const steps = [...document.querySelectorAll<HTMLButtonElement>('[data-desk-step]')];
-  let flow = getWorkflow('serial');
+  let flow = getWorkflow('serial', en);
   modes.forEach(
     (button, index) =>
       (button.onclick = () => {
         const mode = button.dataset.mode as WorkflowMode;
-        flow = getWorkflow(mode);
+        flow = getWorkflow(mode, en);
         byId('studio-desk').dataset.mode = mode;
         byId('flow-count').textContent = String(flow.steps.length);
         byId('flow-lanes').textContent = String(flow.lanes);
@@ -40,16 +43,16 @@ function calculator() {
       input('bill-model').value,
       millions,
       input('bill-pace').value as Pace,
-      demoDefaults.fx,
+      demoDefaults.fx, en,
     );
-    byId('bill-volume-out').textContent = millions + ' 百万 Token';
-    volume.setAttribute('aria-valuetext', millions + ' 百万 Token');
+    byId('bill-volume-out').textContent = millions + t(' 百万 Token', ' million tokens');
+    volume.setAttribute('aria-valuetext', millions + t(' 百万 Token', ' million tokens'));
     byId('bill-list').textContent = '¥' + bill.listCNY.toFixed(2);
-    byId('bill-plan').textContent = 'Joule ' + (bill.plan?.label ?? '订阅');
-    byId('bill-price').textContent = bill.plan ? '¥' + bill.plan.feeCNY + '/月' : '—';
+    byId('bill-plan').textContent = 'Joule ' + (bill.plan?.label ?? t('订阅','plan'));
+    byId('bill-price').textContent = bill.plan ? '¥' + bill.plan.feeCNY + t('/月','/mo') : '—';
     byId('ratio').style.transform = 'scaleX(' + (bill.plan ? bill.plan.feeCNY / bill.listCNY : 0) + ')';
     byId('bill-saving').textContent =
-      bill.savingCNY === null ? bill.reason : '预计每月节省 ¥' + bill.savingCNY.toFixed(2);
+      bill.savingCNY === null ? bill.reason : t('预计每月节省 ¥', 'Monthly savings ¥') + bill.savingCNY.toFixed(2);
     byId('bill-detail').textContent = bill.detail;
   };
   volume.oninput = input('bill-pace').onchange = input('bill-model').onchange = update;
@@ -71,11 +74,11 @@ function draft() {
   function redraw() {
     let total = 0;
     const segments = lines.flatMap((part, index) => {
-      const duration = Array.from(part.line.replace(/[\s，。！？、,.?!]/g, '')).length / 4;
+      const duration = en ? (part.line.match(/\S+/g)?.length ?? 0) / 2.5 : Array.from(part.line.replace(/[\s，。！？、,.?!]/g, '')).length / 4;
       total += duration + Number(part.pause);
       const row = rows[index];
       row.children[0].textContent = part.speaker;
-      row.children[1].textContent = part.line || '空白段落';
+      row.children[1].textContent = part.line || t('空白段落', 'Empty line');
       row.children[2].textContent = part.pause + 's';
       row.dataset.speaker = part.speaker;
       const bar = document.createElement('i'),
@@ -87,7 +90,7 @@ function draft() {
       return [bar, gap];
     });
     byId('timeline').replaceChildren(...segments);
-    byId('duration').textContent = '约 ' + Number(total.toFixed(2)) + ' 秒';
+    byId('duration').textContent = t('约 ', 'About ') + Number(total.toFixed(2)) + t(' 秒', ' s');
   }
   function edit(index: number) {
     current = index;

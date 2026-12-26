@@ -1,0 +1,13 @@
+---
+import Site from '../../layouts/Site.astro';
+import Workbench from '../../components/Workbench.astro';
+import { chapters } from '../../core/state';
+export function getStaticPaths() {
+  return chapters.map(chapter => ({
+    params: { path: chapter === 'overview' ? undefined : 'work/' + chapter },
+    props: { chapter },
+  }));
+}
+const { chapter } = Astro.props;
+---
+<Site chapter={chapter}><Workbench initial={chapter}/></Site>

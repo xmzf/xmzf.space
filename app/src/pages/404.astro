@@ -11,6 +11,17 @@ import Wordmark from '../components/Wordmark.astro';
       <a class="pill" href="/">返回工作室</a>
     </div>
   </main>
+  <script is:inline>
+    let lang;
+    try { lang = localStorage.getItem('xmzf-lang'); } catch {}
+    if (location.pathname.startsWith('/en/') || (lang ? lang === 'en' : !/^zh/i.test(navigator.language))) {
+      document.documentElement.lang = 'en';
+      document.title = 'Page not found · XMZF vAI';
+      document.querySelector('main p').textContent = 'This page has moved or the address is incorrect.';
+      document.querySelector('.pill').textContent = 'Back to the studio';
+      document.querySelectorAll('main a').forEach(a => a.href = '/en/');
+    }
+  </script>
 </Site>
 <style>
   main { min-height: 100svh; background: #e0ebf5 url('/coast.webp') 70% center / cover; text-align: center; padding: 32px var(--edge) }

@@ -40,7 +40,7 @@
 .counter span { opacity: .77 }
 .track { width: clamp(112px,10vw,180px); height: 44px; position: relative; isolation: isolate }
 .track::before, .track::after { position: absolute; top: calc(50% - 1px); content: ""; height: 2px; background: #ffffff55; inset-inline: 0; z-index: -1 }
-.track::after { width: 20%; background: white; transform: translateX(calc(100% * var(--slide))); transition: transform .8s var(--ease) }
+.track::after { width: calc(100% / var(--count)); background: white; transform: translateX(calc(100% * var(--slide))); transition: transform .8s var(--ease) }
 .track a { flex: 1; height: 100%; display: grid; align-items: center }
 .track a:hover:before { content: ""; display: block; height: 2px; background: #ffffff88 }
 .player { gap: 23px }
@@ -207,3 +207,36 @@ html.still .model canvas { pointer-events: none }
   .track a::after { content: attr(aria-label); position: absolute; left: 50%; top: -25px; translate: -50% 5px; opacity: 0; pointer-events: none; white-space: nowrap; color: white; font-size: .88rem; transition: opacity .3s,translate .4s var(--ease); text-shadow: 0 1px 4px #112132 }
   .track a:hover::after,.track a:focus-visible::after { opacity: 1; translate: -50% 0 }
 }
+#language { font-size:.89rem; font-weight:600; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; margin-right:10px; white-space:nowrap }
+#language:hover { background:#ffffff80 }
+.gallery .intro[data-intro=search] h1 { font-size:min(9vw,15svh,182px) }
+@media (min-width:881px) and (max-width:1100px) {
+  #menu { gap:16px; left:47% }
+  .contact-link { padding-inline:12px }
+  .contact-link svg { display:none }
+}
+@media (max-width:880px) {
+  #language { margin:0 }
+}
+@media (max-width:880px) and (orientation:portrait) {
+  .gallery .intro[data-intro=search] h1 { font-size:min(18vw,10svh,126px) }
+}
+@media (max-width:410px) {
+  .mast-end { gap:5px }
+  .contact-link { padding-inline:10px }
+}
+@media (max-width:350px) {
+  .contact-link { display:none }
+}
+.snow { position:absolute; inset:0; overflow:hidden; pointer-events:none; mask-image:linear-gradient(black 70%,transparent 96%) }
+.snow i { position:absolute; top:-10px; border-radius:50%; background:white; box-shadow:0 0 5px #fff9; animation:snowfall var(--fall) linear infinite; animation-delay:var(--delay) }
+@keyframes snowfall {
+  0% { transform:translate3d(0,0,0) }
+  28% { transform:translate3d(var(--drift),28svh,0) }
+  66% { transform:translate3d(-12px,66svh,0) }
+  100% { transform:translate3d(var(--drift),102svh,0) }
+}
+.snow.paused i { animation-play-state:paused }
+.still .snow { display:none }
+@media (prefers-reduced-motion:reduce) { .snow { display:none } }
+@media (max-width:700px) { .snow i:nth-child(even) { display:none } }
